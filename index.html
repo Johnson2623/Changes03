@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}.coin4{display:inline-block;border:2px solid #b78b38;border-radius:50%;padding:8px;color:var(--fg);background:var(--card)}#nav4{border:2px solid var(--now)}#nav4 label{display:block;margin-bottom:8px}</style>
-<title>易經 × 九型人格 48 大內外人生主題智慧導航 v4.0</title>
+<title>易經 × 九型人格 48 大內外人生主題智慧導航 v4.1</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -105,7 +105,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格 48 大內外人生主題智慧導航 v4.0</h1>
+ <h1>易經 × 九型人格 48 大內外人生主題智慧導航 v4.1</h1>
  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
 </div>
 <div class="legend" aria-label="顏色說明">
@@ -119,17 +119,17 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 <nav class="tabs" role="tablist" aria-label="功能分頁">
  <button type="button" role="tab" data-tab="cast" aria-selected="true" aria-controls="panel-cast">智慧人生起卦</button>
- <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">人格成長卦象</button>
- <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">自我覺察定卦</button>
+ <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">改善現況的方法</button>
+ <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">看看我目前的狀況</button>
 </nav>
 
 <div id="panel-cast" class="panel" role="tabpanel">
  <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從48 大主題任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示目前主題解讀，並同步對照你所選的九型人格視角。</p>
- <label style="display:block;margin-bottom:12px">九型人格型號（與其他分頁同步）<select id="type2"></select></label>
- <label>智慧教室<select id="group"></select></label><label style="display:block;margin-bottom:12px">內在人格分析主題（外在問題的第二層分析）<select id="inner"><option value="auto">智慧推薦</option></select></label><div class="pick" id="qs" style="margin-bottom:10px"></div>
+ <label style="display:block;margin-bottom:12px">選擇最像自己的個性（各頁同步）<select id="type2"></select></label>
+ <label>我想問哪一類事情<select id="group"></select></label><label style="display:block;margin-bottom:12px">我的心情與想法（可自動推薦）<select id="inner"><option value="auto">智慧推薦</option></select></label><div class="pick" id="qs" style="margin-bottom:10px"></div>
  <label class="custom-q" id="customQWrap">或自行輸入想問的問題（選填，輸入後會自動清除上方下拉選項）<input type="text" id="customQ" placeholder="例如：我該接下這個新專案嗎？" maxlength="500"></label>
  <div class="bar"><span id="qhint">未選特定問題（顯示目前主題解讀）</span><button type="button" class="sub" id="clearQ">清除問題</button></div>
- <section id="nav4" style="margin:12px 0"><h2>六爻智慧提問導航</h2><div class="pick"><label>提問場景<select id="scene4"></select></label><label>提問目的<select id="mode4"></select></label><label>反思時間<select id="period4"></select></label><label>具體事件<input id="event4" type="text" maxlength="180" placeholder="例如：是否接受新工作"></label></div><p id="preview4" class="k-me"></p><p id="quality4" aria-live="polite"></p><button type="button" id="apply4">套用智慧提問</button></section><fieldset aria-label="起卦方法">
+ <section id="nav4" style="margin:12px 0"><h2>幫我想一個好問題</h2><div class="pick"><label>我遇到了什麼事<select id="scene4"></select></label><label>我想知道什麼<select id="mode4"></select></label><label>想問多久的事<select id="period4"></select></label><label>發生了什麼事<input id="event4" type="text" maxlength="180" placeholder="例如：是否接受新工作"></label></div><p id="preview4" class="k-me"></p><p id="quality4" aria-live="polite"></p><button type="button" id="apply4">使用這個問題</button></section><fieldset aria-label="起卦方法">
   <label><input type="radio" name="m" id="coin" value="coin" checked> 三枚銅錢</label>
   <label><input type="radio" name="m" value="shell"> 龜殼搖錢（模擬）</label><label><input type="radio" name="m" id="yarrow" value="yarrow"> 蓍草機率</label>
  </fieldset>
@@ -138,10 +138,10 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 
 <div id="panel-route" class="panel" role="tabpanel" hidden>
- <h2>九型卦象路線</h2>
- <p>上方三卡看「起點卦象、慣性卦象、成長卦象」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
+ <h2>改善現況的方向</h2>
+ <p>上方三卡看「起點卦象、照平常做法的卦象、改變做法的卦象」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
  <div class="pick">
-  <label>型號<select id="type"></select></label>
+  <label>個性類型<select id="type"></select></label>
   <label>主題<select id="area"></select></label>
  </div>
  <div class="out" id="route" aria-live="polite"></div>
@@ -152,7 +152,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
  <h2 id="ctitle">現況定卦・測出目前所處卦象（1～9 型通用版）</h2>
  <p id="cdesc">不抽卦，改用最近兩週實際發生的事，推估比較像該型路線中的哪一卦。勾選內容不會儲存。</p>
  <div class="pick">
-  <label>型號<select id="type3"></select></label>
+  <label>個性類型<select id="type3"></select></label>
   <label>主題<select id="carea"></select></label>
  </div>
  <div class="bar">
@@ -263,11 +263,11 @@ const OLDQ=[
  ["我現在該考慮換工作嗎？","我適合繼續留在目前的公司嗎？","我該怎麼為自己爭取升遷機會？","該怎麼開口談加薪，才不會傷和氣？","現在的條件，適合自己出來創業嗎？","我該接下這個管理職或新任務嗎？","我該轉換到完全不同的跑道嗎？","面對組織或人事變動，我該怎麼因應？","我該接受外派或調職的機會嗎？","被裁員或處於待業期，我該怎麼重新出發？","手上的專案卡住了，該怎麼推進？","我該怎麼和主管溝通，才能達成共識？","怎麼處理同事之間的暗中較勁或衝突？","我的努力與功勞被忽略時，該怎麼辦？","我要怎麼帶領團隊，既有效率又有向心力？","和這個合作對象共事，我該注意什麼？","面試或轉職前，我該如何展現優勢？","工作量已經超載時，我該怎麼設限？","我該怎麼提出新想法，才會被採納？","面對難纏的客戶或合作方，該怎麼應對？","我該怎麼走出目前的職業倦怠？"],
  ["我們現階段適合走入婚姻嗎？","我們對未來的藍圖與期待一致嗎？","現在適合一起討論生育計畫嗎？","這段關係是否需要尋求專業伴侶諮商？","面對分開或留下的抉擇，我該怎麼看？","單身的我，現在該如何看待感情與緣分？","我該怎麼和對方談錢，才不會傷感情？","家務與照顧分工，該怎麼協調才公平？","怎麼處理婆媳或雙方原生家庭的界線？","育兒觀念出現分歧時，該怎麼溝通？","該怎麼做，才能改善我們之間的溝通？","最近的冷戰與僵局，該由誰先破冰？","怎麼做才能讓平淡的感情重新升溫？","我們反覆爭吵的背後，真正卡住的是什麼？","信任受損之後，我們該怎麼一步步重建？","遠距離的相處，要怎麼維繫彼此的連結？","我該怎麼溫和而清楚地說出自己的需要？","怎麼在忙碌工作與家庭陪伴之間取得平衡？","在這段關係裡，我是不是太常忽略自己了？","當對方壓力很大時，我該怎麼陪伴與支持？","面對第三者或外界誘惑的疑慮，該怎麼處理？"]
 ];
-const TOPICS=[["核心欲望", "辨認真正想得到的事", "區分需要與外界期待", "寫下最想得到的三件事"], ["核心恐懼", "辨認最害怕失去的事", "區分實際危險與想像", "列出恐懼的證據與反證"], ["潛意識動機", "探索行為背後的目的", "辨認未說出口的期待", "回顧一次選擇並寫下三個可能動機"], ["人格執著", "辨認反覆抓住的信念", "練習容許例外", "選一項低風險規則試著放寬"], ["慣性思考", "辨認自動出現的想法", "尋找替代解釋", "記錄一個念頭及兩種其他解釋"], ["防衛機制", "辨認自我保護反應", "承認不舒服的感受", "寫下事件、感受及反應"], ["情緒觸發點", "找出引發強烈情緒的事件", "區分事件與個人解讀", "記錄一次觸發前後的變化"], ["壓力反應", "辨認壓力下的行為", "調整負荷與求助", "安排一段休息並列出可求助的人"], ["安全感來源", "辨認依賴的安全條件", "建立多元支持", "列出三項可掌握的資源"], ["人格盲點", "探索未注意到的影響", "接納具體回饋", "請可信任的人描述一次互動"], ["人格側翼", "探索相鄰型的特質", "靈活使用不同策略", "試做一項平常較少採用的行動"], ["自我價值", "區分價值與表現", "接納不完美的自己", "寫下三項與成果無關的價值"], ["人格整合方向", "探索較有彈性的反應", "練習新行為", "選一個低風險情境練習不同反應"], ["人格壓力方向", "察覺壓力下的轉變", "避免把類型當成宿命", "記錄壓力前後的行為差異"], ["人格健康層次", "觀察近期功能與彈性", "辨認需要支持的地方", "檢視睡眠、關係及日常功能"], ["生命成長方向", "釐清長期價值與目標", "將理想化為小步驟", "訂出一個本週可完成的目標"], ["內在衝突", "辨認互相拉扯的需求", "容許兩種需求並存", "寫出兩方需求及折衷方案"], ["人際互動模式", "辨認重複出現的互動", "練習清楚表達界線", "在一次對話中確認彼此理解"], ["親密關係模式", "辨認親密與距離需求", "練習平等溝通", "在安全情境說出一項具體需要"], ["領導與權力", "辨認對主導權的態度", "平衡責任與授權", "邀請一位夥伴參與決策"], ["決策思考模式", "辨認選擇時的偏向", "比較證據與代價", "列出兩個方案的利弊"], ["行動與拖延", "辨認遲遲未行動的原因", "降低開始門檻", "用十分鐘完成第一步"], ["本能傾向", "觀察自保、社交與一對一關注", "平衡資源與連結", "記錄一天注意力分配"], ["自我覺察", "觀察當下念頭感受與行為", "不急著評價自己", "每天記錄一次事件與反應"]], GROUPS=["內在動機", "思考與情緒", "自我認識", "人格成長", "人際與關係", "決策與行動"], MAP=[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 3, 3, 2, 2, 2, 1, 0];
-const EXTERNAL=[["人生運勢", "盤點目前資源與限制", "辨別可控與不可控因素", "列出三項可改善的生活條件"], ["流年運勢", "整理今年目標與風險", "避免把偶然事件當成預兆", "制定季度檢視計畫"], ["人生方向", "釐清長期價值", "比較不同道路的代價", "寫出兩個人生方案"], ["事業發展", "辨認事業瓶頸", "核對市場與能力條件", "列出三個改善指標"], ["工作與轉職", "比較現職與新職條件", "區分逃避與合理轉變", "整理薪資工時與職涯選項"], ["升遷與求職", "盤點能力與職缺要求", "辨認成果與自我價值的差異", "更新履歷並尋求回饋"], ["創業與經商", "驗證客戶需求", "評估現金流與失敗成本", "設計小規模市場測試"], ["財運與收入", "檢視收入支出", "區分需要與衝動消費", "整理每月收支表"], ["投資與理財", "了解風險與資產配置", "避免以卦象決定買賣", "核對費用風險並諮詢合格專業人士"], ["愛情與桃花", "釐清伴侶期待", "尊重雙方意願", "寫下關係價值與界線"], ["婚姻與伴侶", "辨認共同需求", "尊重安全與平等", "安排一次安全的需求對話"], ["感情復合", "檢視分手原因", "尊重對方拒絕與界線", "寫下復合所需的實際改變"], ["家庭與家運", "整理家庭責任", "辨認可協商的分工", "討論一項家務安排"], ["子女與教育", "理解孩子需求", "避免以人格標籤限制孩子", "與孩子討論一個學習目標"], ["健康與身心", "觀察身心生活狀況", "不以卦象診斷疾病", "記錄症狀並視需要就醫"], ["人際與朋友", "辨認互動模式", "尊重彼此界線", "澄清一次具體誤會"], ["貴人與小人", "檢視可觀察的可信行為", "避免猜測他人惡意", "核對承諾與實際紀錄"], ["學業與考試", "辨認學習弱點", "區分焦慮與準備不足", "安排一次模擬測驗"], ["合作與契約", "釐清權責與利益", "核對書面條款", "請專業人士審閱重要契約"], ["房屋與搬遷", "比較居住需求與成本", "查核屋況與負擔能力", "列出房屋比較表"], ["旅行與遠行", "確認交通與安全條件", "保留應變空間", "檢查證件保險與行程"], ["官司與糾紛", "整理事實與證據", "避免以卦象推斷勝敗", "向合格法律專業人士諮詢"], ["重大選擇與決策", "比較方案與價值", "辨認決策偏誤", "列出利弊與可逆性"], ["困境與轉機", "辨認目前可用支持", "區分挫折與自我價值", "完成一件可控的小事"]]; const EXQ=["未來的人生有哪些方向值得探索？", "今年應該優先準備哪些事情？", "我該如何選擇下一階段方向？", "如何突破事業瓶頸？", "我現在該如何評估轉職？", "如何增加求職或升遷機會？", "創業前需要確認哪些條件？", "如何改善收入與財務壓力？", "如何評估投資風險？", "如何增加認識合適對象的機會？", "如何改善夫妻相處？", "我該如何看待復合的可能？", "如何改善家庭困境？", "如何支持孩子成長？", "如何改善生活與身心狀態？", "如何改善朋友關係？", "如何辨識可靠合作對象？", "如何提升考試準備品質？", "如何評估合作機會？", "搬家或購屋前應注意什麼？", "遠行前應如何準備？", "如何妥善處理糾紛？", "面對兩難如何取捨？", "如何走出目前低潮？"]; const RECOMMEND=[15, 7, 15, 20, 21, 11, 20, 8, 20, 18, 18, 16, 17, 17, 7, 17, 9, 21, 19, 20, 8, 16, 20, 15]; TOPICS.push(...EXTERNAL); MAP.push(...[0, 0, 0, 2, 2, 2, 2, 1, 1, 3, 3, 3, 3, 1, 1, 1, 2, 1, 2, 1, 1, 2, 0, 0]); GROUPS.push(...["外在｜人生運勢", "外在｜事業工作", "外在｜財富經營", "外在｜愛情婚姻", "外在｜家庭身心", "外在｜人際學習", "外在｜生活機遇", "外在｜人生抉擇"]);
+const TOPICS=[["真正想要的事", "辨認真正想得到的事", "區分需要與外界期待", "寫下最想得到的三件事"], ["最擔心的事", "辨認最害怕失去的事", "區分實際危險與想像", "列出恐懼的證據與反證"], ["做事的原因", "探索行為背後的目的", "辨認未說出口的期待", "回顧一次選擇並寫下三個可能動機"], ["放不下的事", "辨認反覆抓住的信念", "練習容許例外", "選一項低風險規則試著放寬"], ["平常的想法", "辨認自動出現的想法", "尋找替代解釋", "記錄一個念頭及兩種其他解釋"], ["遇事如何保護自己", "辨認自我保護反應", "承認不舒服的感受", "寫下事件、感受及反應"], ["容易生氣或難過的事", "找出引發強烈情緒的事件", "區分事件與個人解讀", "記錄一次觸發前後的變化"], ["壓力下的反應", "辨認壓力下的行為", "調整負荷與求助", "安排一段休息並列出可求助的人"], ["怎樣才安心", "辨認依賴的安全條件", "建立多元支持", "列出三項可掌握的資源"], ["沒注意到的問題", "探索未注意到的影響", "接納具體回饋", "請可信任的人描述一次互動"], ["學習不同的做法", "探索相鄰型的特質", "靈活使用不同策略", "試做一項平常較少採用的行動"], ["如何看待自己", "區分價值與表現", "接納不完美的自己", "寫下三項與成果無關的價值"], ["如何變得更好", "探索較有彈性的反應", "練習新行為", "選一個低風險情境練習不同反應"], ["壓力大時的改變", "察覺壓力下的轉變", "避免把類型當成宿命", "記錄壓力前後的行為差異"], ["最近過得好不好", "觀察近期功能與彈性", "辨認需要支持的地方", "檢視睡眠、關係及日常功能"], ["未來如何成長", "釐清長期價值與目標", "將理想化為小步驟", "訂出一個本週可完成的目標"], ["心裡的兩難", "辨認互相拉扯的需求", "容許兩種需求並存", "寫出兩方需求及折衷方案"], ["與人相處", "辨認重複出現的互動", "練習清楚表達界線", "在一次對話中確認彼此理解"], ["與另一半相處", "辨認親密與距離需求", "練習平等溝通", "在安全情境說出一項具體需要"], ["帶人與做主", "辨認對主導權的態度", "平衡責任與授權", "邀請一位夥伴參與決策"], ["如何做選擇", "辨認選擇時的偏向", "比較證據與代價", "列出兩個方案的利弊"], ["想做卻沒做", "辨認遲遲未行動的原因", "降低開始門檻", "用十分鐘完成第一步"], ["平常最在意的事", "觀察自保、社交與一對一關注", "平衡資源與連結", "記錄一天注意力分配"], ["更了解自己", "觀察當下念頭感受與行為", "不急著評價自己", "每天記錄一次事件與反應"]], GROUPS=["心裡的想法", "思考與情緒", "自我認識", "讓自己更好", "人際與關係", "做決定與行動"], MAP=[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 3, 3, 2, 2, 2, 1, 0];
+const EXTERNAL=[["人生運勢", "盤點目前資源與限制", "辨別可控與不可控因素", "列出三項可改善的生活條件"], ["流年運勢", "整理今年目標與風險", "避免把偶然事件當成預兆", "制定季度檢視計畫"], ["人生方向", "釐清長期價值", "比較不同道路的代價", "寫出兩個人生方案"], ["事業發展", "辨認事業瓶頸", "核對市場與能力條件", "列出三個改善指標"], ["工作與轉職", "比較現職與新職條件", "區分逃避與合理轉變", "整理薪資工時與職涯選項"], ["升遷與求職", "盤點能力與職缺要求", "辨認成果與如何看待自己的差異", "更新履歷並尋求回饋"], ["創業與經商", "驗證客戶需求", "評估現金流與失敗成本", "設計小規模市場測試"], ["財運與收入", "檢視收入支出", "區分需要與衝動消費", "整理每月收支表"], ["投資與理財", "了解風險與資產配置", "避免以卦象決定買賣", "核對費用風險並諮詢合格專業人士"], ["愛情與桃花", "釐清伴侶期待", "尊重雙方意願", "寫下關係價值與界線"], ["婚姻與伴侶", "辨認共同需求", "尊重安全與平等", "安排一次安全的需求對話"], ["感情復合", "檢視分手原因", "尊重對方拒絕與界線", "寫下復合所需的實際改變"], ["家庭與家運", "整理家庭責任", "辨認可協商的分工", "討論一項家務安排"], ["子女與教育", "理解孩子需求", "避免以人格標籤限制孩子", "與孩子討論一個學習目標"], ["健康與身心", "觀察身心生活狀況", "不以卦象診斷疾病", "記錄症狀並視需要就醫"], ["人際與朋友", "辨認互動模式", "尊重彼此界線", "澄清一次具體誤會"], ["貴人與小人", "檢視可觀察的可信行為", "避免猜測他人惡意", "核對承諾與實際紀錄"], ["學業與考試", "辨認學習弱點", "區分焦慮與準備不足", "安排一次模擬測驗"], ["合作與契約", "釐清權責與利益", "核對書面條款", "請專業人士審閱重要契約"], ["房屋與搬遷", "比較居住需求與成本", "查核屋況與負擔能力", "列出房屋比較表"], ["旅行與遠行", "確認交通與安全條件", "保留應變空間", "檢查證件保險與行程"], ["官司與糾紛", "整理事實與證據", "避免以卦象推斷勝敗", "向合格法律專業人士諮詢"], ["重大選擇與決策", "比較方案與價值", "辨認決策偏誤", "列出利弊與可逆性"], ["困境與轉機", "辨認目前可用支持", "區分挫折與如何看待自己", "完成一件可控的小事"]]; const EXQ=["未來的人生有哪些方向值得探索？", "今年應該優先準備哪些事情？", "我該如何選擇下一階段方向？", "如何突破事業瓶頸？", "我現在該如何評估轉職？", "如何增加求職或升遷機會？", "創業前需要確認哪些條件？", "如何改善收入與財務壓力？", "如何評估投資風險？", "如何增加認識合適對象的機會？", "如何改善夫妻相處？", "我該如何看待復合的可能？", "如何改善家庭困境？", "如何支持孩子成長？", "如何改善生活與身心狀態？", "如何改善朋友關係？", "如何辨識可靠合作對象？", "如何提升考試準備品質？", "如何評估合作機會？", "搬家或購屋前應注意什麼？", "遠行前應如何準備？", "如何妥善處理糾紛？", "面對兩難如何取捨？", "如何走出目前低潮？"]; const RECOMMEND=[15, 7, 15, 20, 21, 11, 20, 8, 20, 18, 18, 16, 17, 17, 7, 17, 9, 21, 19, 20, 8, 16, 20, 15]; TOPICS.push(...EXTERNAL); MAP.push(...[0, 0, 0, 2, 2, 2, 2, 1, 1, 3, 3, 3, 3, 1, 1, 1, 2, 1, 2, 1, 1, 2, 0, 0]); GROUPS.push(...["生活｜人生運勢", "生活｜事業工作", "生活｜財富經營", "生活｜愛情婚姻", "生活｜家庭身心", "生活｜人際學習", "生活｜生活機遇", "生活｜人生抉擇"]);
 const groupOf=k=>k<24?Math.floor(k/4):6+Math.floor((k-24)/3); const groupStart=g=>g<6?g*4:24+(g-6)*3;
 const AREAS=TOPICS.map(r=>r[0]);
-const Q=TOPICS.map(([n,a,b,c])=>[`我如何${a}？`,`我如何${b}？`,`我可以怎樣開始：${c}？`,`最近哪件事最能反映我的${n}？`,`我在${n}上忽略了哪些事實？`,`我可以向誰請教${n}方面的困難？`]);
+const plainQ=["我現在最想得到什麼？", "我最怕失去什麼？", "我為什麼會做這個決定？", "有什麼事我一直放不下？", "我是不是總用同一種方式想事情？", "遇到批評時我通常怎麼做？", "最近什麼事讓我特別難過或生氣？", "壓力大時我該怎麼照顧自己？", "什麼能讓我更安心？", "我是不是漏看了什麼重要的事？", "我可以試試哪種不同的做法？", "我是不是太在意別人的肯定？", "我可以從哪裡開始改變？", "最近壓力是否改變了我的脾氣？", "我最近睡得好、過得好嗎？", "接下來我想成為怎樣的人？", "我心裡為什麼拿不定主意？", "我該怎麼和別人好好相處？", "我該怎麼和另一半溝通？", "我是否太想自己做主？", "我該怎麼做出適合自己的選擇？", "我為什麼一直沒有開始？", "我平常最在意錢、朋友還是親密關係？", "我最近對自己有什麼新發現？"]; const Q=TOPICS.map(([n,a,b,c],i)=>[plainQ[i]||`關於${n}，我現在該注意什麼？`,`我可以怎麼${a}？`,`我可以怎麼${b}？`,`最近發生了什麼事讓我在意這個問題？`,`我有沒有漏掉重要的事實？`,`我可以先做哪一件小事？`]);
 EXQ.forEach((q,i)=>Q[i+24].unshift(q));
 I.forEach(r=>{const old=r.slice();r.splice(1,4,...TOPICS.map(([n,a,b,c],k)=>`以「${old[0]}」為反思線索，${a}；${b}。原情境參考：${old[MAP[k]+1]}`))});
 let asked=null; // {k:主題(-1表自訂), q:問題}
@@ -333,8 +333,8 @@ function card(label,bits,vals,subtitle,shiftNote){
  return h+wuxing(bits)+"</section>";
 }
 
-// 每型依序：生命、生活、職場、婚姻；[起點卦象, 慣性卦象, 精簡慣性句, 成長卦象, 精簡成長句]
-const TYPES="完美型 助人型 成就型 自我型 觀察型 忠誠型 熱情型 挑戰型 和平型".split(" ");
+// 每型依序：生命、生活、職場、婚姻；[起點卦象, 照平常做法的卦象, 精簡慣性句, 改變做法的卦象, 精簡成長句]
+const TYPES="重視對錯 樂於助人 追求成果 重視感受 喜歡思考 重視安全 喜歡新鮮事 勇於做主 重視和氣".split(" ");
 const R=`蠱,艮,改到僵住、停在原地,升,接受微幅進步、穩步前行;節,坎,規矩越緊、壓力越重,兌,留出純粹快樂的空檔;蠱,巽,反覆修稿卻難拍板,鼎,立新規則並放心授權;節,屯,憋久爆發、場面失控,中孚,先遞善意再談期待
 坤,剝,給到掏空、能量流失,復,找回自己真正想做的事;咸,大過,有求必應、負荷超載,遯,適時婉拒、守住界線;坤,謙,默默扛事、功勞不提,師,講清分工與成果歸屬;咸,蹇,付出沒回報、心生委屈,革,直接說出真實需要
 大有,大壯,一路猛衝、容易硬碰,大畜,踩煞車、回頭養內在;晉,未濟,追著目標跑、永無止境,豫,允許自己享受當下;大有,乾,事事攬權、自己主導,鼎,換掉舊做法、交棒培力;晉,旅,忙到聚少離多、疏離,噬嗑,正面處理卡住的結
@@ -366,9 +366,9 @@ const V="順動險悅止明入健".split(""), POS=["初","二","三","四","五"
 function matchInRoute(hexShort,t){
  const hits=[];
  R[t].forEach((r,area)=>{
-  if(r[0]===hexShort)hits.push({area,role:"起點卦象",cls:"k-now",desc:`此卦為你【${AREAS[area]}】路線的起點卦象；留意自動滑向慣性卦象「${r[1]}（${r[2]}）」，可刻意練習成長卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
-  if(r[1]===hexShort)hits.push({area,role:"慣性卦象",cls:"k-habit",desc:`此卦正是你【${AREAS[area]}】路線容易滑入的慣性卦象（${r[2]}）；建議轉向成長卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
-  if(r[3]===hexShort)hits.push({area,role:"成長卦象",cls:"k-adj",desc:`此卦正是你【${AREAS[area]}】路線的成長卦象（${r[4]}），值得順勢落實`,actHex:r[3]});
+  if(r[0]===hexShort)hits.push({area,role:"起點卦象",cls:"k-now",desc:`此卦為你【${AREAS[area]}】路線的起點卦象；留意自動滑向照平常做法的卦象「${r[1]}（${r[2]}）」，可刻意練習改變做法的卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[1]===hexShort)hits.push({area,role:"照平常做法的卦象",cls:"k-habit",desc:`此卦正是你【${AREAS[area]}】路線容易滑入的照平常做法的卦象（${r[2]}）；建議轉向改變做法的卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[3]===hexShort)hits.push({area,role:"改變做法的卦象",cls:"k-adj",desc:`此卦正是你【${AREAS[area]}】路線的改變做法的卦象（${r[4]}），值得順勢落實`,actHex:r[3]});
  });
  return hits;
 }
@@ -462,7 +462,7 @@ function cast(){
  const areaIdx=(asked&&asked.k>=0)?asked.k:-1;
  SUMMARIES.cast=[
   `【易經九型人格起卦紀錄】${today}`,
-  `型號：${t+1} 型 ${TYPES[t]}｜方法：${m==="shell"?"龜殼搖錢模擬":m==="coin"?"三枚銅錢":"蓍草機率"}`,
+  `個性類型：${t+1} 型 ${TYPES[t]}｜方法：${m==="shell"?"龜殼搖錢模擬":m==="coin"?"三枚銅錢":"蓍草機率"}`,
   asked?`問題（${qLabel}）：${asked.q}`:"問題：未指定（目前主題解讀）",
   `本卦：第 ${fA.n} 卦 ${fA.full}（${rA[0]}）｜陽${wA.n}陰${6-wA.n}・${wA.name}（${wA.text}）`,
   areaIdx>=0?`本卦【${AREAS[areaIdx]}】：${rA[areaIdx+1]}`:`本卦目前主題「${rA[+$ ("area").value+1]}」`,
@@ -493,19 +493,19 @@ function detail(){
  const chH=changeList(a,bh), chG=changeList(a,bg);
  const weekAct=(WEEK[g]&&WEEK[g][k])?WEEK[g][k]:gt;
  $("detail").innerHTML=`<h2>路線拆解與練習・${t+1} 型 ${TYPES[t]}（${area}）</h2>
- <p>${CENTERS[t][0]}・${p[0]}。路線分兩條：<b class="k-habit">慣性卦象</b>是順著原有習氣自動滑行的狀態；<b class="k-adj">成長卦象</b>是察覺卡點後，刻意多跨出一步所進入的狀態。</p>
+ <p>${CENTERS[t][0]}・${p[0]}。路線分兩條：<b class="k-habit">照平常做法的卦象</b>是順著原有習氣自動滑行的狀態；<b class="k-adj">改變做法的卦象</b>是察覺卡點後，刻意多跨出一步所進入的狀態。</p>
  <div class="d-card k-now">
   <h3>一、起點卦象：${st}（${x[0]}）</h3>
   <p>${x[k+1]}</p>
  </div>
  <div class="d-card k-habit">
-  <h3>二、慣性卦象：${st} → ${h}（${ht}）</h3>
+  <h3>二、照平常做法的卦象：${st} → ${h}（${ht}）</h3>
   <p><b>${shiftSummary(a,bh)}</b></p>
   <p class="d-sub">${trigramChange(a,bh)}。</p>
   <details class="yaod"><summary>展開逐爻變化（共 ${chH.length} 爻）</summary><ul>${chH.join("")}</ul></details>
  </div>
  <div class="d-card k-adj">
-  <h3>三、成長卦象：${st} → ${g}（${gt}）</h3>
+  <h3>三、改變做法的卦象：${st} → ${g}（${gt}）</h3>
   <p><b>${shiftSummary(a,bg)}</b></p>
   <p class="d-sub">${trigramChange(a,bg)}。</p>
   <details class="yaod"><summary>展開逐爻變化（共 ${chG.length} 爻）</summary><ul>${chG.join("")}</ul></details>
@@ -525,10 +525,10 @@ function detail(){
  </blockquote>`;
 
  SUMMARIES.route=[
-  `【九型卦象路線】${t+1} 型 ${TYPES[t]}・${area}`,
+  `【改善現況的方向】${t+1} 型 ${TYPES[t]}・${area}`,
   `起點卦象：${st}（${x[0]}）— ${x[k+1]}`,
-  `慣性卦象：${st} → ${h}（${ht}）｜${shiftSummary(a,bh)}`,
-  `成長卦象：${st} → ${g}（${gt}）｜${shiftSummary(a,bg)}`,
+  `照平常做法的卦象：${st} → ${h}（${ht}）｜${shiftSummary(a,bh)}`,
+  `改變做法的卦象：${st} → ${g}（${gt}）｜${shiftSummary(a,bg)}`,
   `本週具體練習（${g}卦）：${weekAct}`
  ].join("\n");
 }
@@ -539,10 +539,10 @@ function route(){
   const b=bitsOf(name), v=[0,1,2,3,4,5].map(i=>(a^b)>>i&1?"x":0), cnt=countDiff(b);
   return card(label,b,v,text,`相較起點，共變 ${cnt} 爻（${cnt>=4?"結構翻轉較大":cnt>=2?"內外明顯調整":"局部微調"}）`);
  };
- $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦")+to("慣性卦象",h,ht)+to("成長卦象",g,gt);
+ $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦")+to("照平常做法的卦象",h,ht)+to("改變做法的卦象",g,gt);
 }
 
-// 各型專屬反思問句：型號 → 主題 → [渴望,恐懼,盲點,需要,卡關,突破]
+// 各型專屬反思問句：個性類型 → 主題 → [渴望,恐懼,盲點,需要,卡關,突破]
 const OLDTQ=[
  [
   ["我對「做對事、活得正直」的渴望，是否變成了給自己的枷鎖？","我是不是太害怕自己其實是錯的、不夠好？","我該怎麼分辨「堅持原則」與「過度固執」的界線？","我要如何練習真正地原諒自己、放過自己？","努力守規矩卻沒得到公平對待時，我該怎麼消化這份不甘？","我該怎麼接納不完美的人生與不完美的自己？"],
@@ -557,7 +557,7 @@ const OLDTQ=[
   ["我渴望被對方深深珍惜，是否把「付出」當成了換取愛的籌碼？","我是不是很害怕對方哪天不再需要我、不再依賴我？","我現在的體貼，究竟是出於愛，還是想換取對方的回應？","我該怎麼引導對方主動關心我，而不是等我暗示？","心裡覺得委屈又忍不住抱怨時，我該怎麼好好說出感受？","在感情裡，我該如何練習不繞彎子、直接說出自己的需要？"]
  ],
  [
-  ["我追求有成就的人生，是否把「成果」當成了唯一的自我價值？","我是不是很害怕一旦失敗或停下來，就會被人看輕？","現在拼命追逐的目標，真的是我內心想要的成功嗎？","我要怎麼體會「不靠成績與頭銜，我依然值得被接納」？","當全力以赴的目標落空時，我該怎麼陪自己度過打擊？","拿掉外在的光環與角色後，我該怎麼面對真實的自己？"],
+  ["我追求有成就的人生，是否把「成果」當成了唯一的如何看待自己？","我是不是很害怕一旦失敗或停下來，就會被人看輕？","現在拼命追逐的目標，真的是我內心想要的成功嗎？","我要怎麼體會「不靠成績與頭銜，我依然值得被接納」？","當全力以赴的目標落空時，我該怎麼陪自己度過打擊？","拿掉外在的光環與角色後，我該怎麼面對真實的自己？"],
   ["我把生活安排得有效率又亮眼，是享受充實還是怕落後別人？","我是不是一停下來休息，就會產生莫名的焦慮感？","當我又忍不住拿自己和別人比較時，該怎麼把焦點拉回來？","什麼樣的休息方式，才能讓我真正卸下緊繃、恢復能量？","當身體發出過勞警訊打亂計畫時，我該怎麼調整節奏？","在日常裡，我該如何練習放慢步調、單純享受當下？"],
   ["我渴望升遷與掌聲，是否讓自己陷入了無止盡的追趕？","我是不是太害怕績效落後或專業形象受損？","在追求速度與亮眼成績的同時，我該怎麼兼顧品質與初衷？","在團隊裡，我希望獲得什麼樣的認可才能安心？","當升遷或榮譽被別人拿走時，我該怎麼調適失落與不甘？","我該如何從「凡事競爭」轉向「與團隊共贏合作」？"],
   ["我想成為讓伴侶驕傲的對象，是否反而拉遠了彼此的心？","我是不是害怕卸下完美形象後，對方會對我失望？","我心裡懷疑過「對方愛的是我，還是我的成就」嗎？","在伴侶面前，我需要什麼樣的空間才能安心卸下防備？","當感情問題無法靠「更努力表現」解決時，我該怎麼辦？","在相處時，我該如何放下手機與工作、全心陪伴對方？"]
@@ -599,12 +599,12 @@ const OLDTQ=[
   ["我渴望溫暖安穩的陪伴，是否讓我把許多不滿都吞進肚子裡？","我是不是太害怕吵架會傷感情，所以總是選擇冷處理或順從？","仔細回想一下，我已經多久沒有對伴侶說出心裡的真話了？","在關係裡，我需要對方用什麼樣的耐心來聽我慢慢說出想法？","當累積已久的不滿讓彼此越來越疏遠時，我該怎麼重新開啟對話？","在伴侶提出要求時，我該如何練習「溫和而堅定地說不」？"]
  ]
 ];
-const TQ=TYPES.map((type,t)=>TOPICS.map(([n,a,b,c])=>[`身為${type}，我在${n}上真正想得到什麼？`,`當我出現「${P[t][0]}」的傾向時，${n}受到什麼影響？`,`我在${n}上是否忽略了他人的觀點？`,`我需要什麼支持才能${a}？`,`什麼情境讓我難以${b}？`,`我如何實踐：${c}？`]));
+const everydayTypes=["太要求自己","太在意別人的需要","太在意成果","太在意感受","想太久才行動","擔心太多","急著找新選擇","太想自己做主","怕起衝突"]; const TQ=TYPES.map((type,t)=>TOPICS.map(([n,a,b,c])=>[`關於${n}，我會不會${everydayTypes[t]}？`,`這件事讓我最在意什麼？`,`我有沒有聽聽別人的想法？`,`我可以找誰幫忙？`,`我可以怎麼${b}？`,`今天我能先做什麼？`]));
 const KIND=["渴望","恐懼","盲點","需要","卡關","突破"];
 function fill(){
  const t=+$("type").value;
  AREAS.forEach((_,k)=>{const el=$("q"+k);while(el.children.length>1)el.lastElementChild.remove();
-  const own=document.createElement("optgroup");own.label=`【專屬探索】${t+1} 型 ${TYPES[t]}・內在張力`;
+  const own=document.createElement("optgroup");own.label=`【依個性推薦】${t+1} 型 ${TYPES[t]}・心裡的困擾`;
   TQ[t][k].forEach((q,i)=>own.append(new Option(`${KIND[i]}｜${q}`,q)));
   const dir=document.createElement("optgroup");dir.label="【通用問題】主題反思";
   Q[k].slice(0,10).forEach(q=>dir.append(new Option(q,q)));
@@ -695,7 +695,7 @@ const PAIR_BY_TYPE=[
  [["坤","剝","是在順應大家、配合節奏，還是自己的想法與目標已經悄悄不見？前者偏坤，後者偏剝。"],["泰","需","是氣氛融洽、順其自然，還是因為太舒服而把該做的事一直往後拖？前者偏泰，後者偏需。"]]
 ];
 
-// 依目前選定的型號動態取得該型「現況定卦」的卦象清單與路線
+// 依目前選定的個性類型動態取得該型「現況定卦」的卦象清單與路線
 function currentTypeData(){
  const t=+$("type3").value;
  const rows=R[t];
@@ -749,14 +749,14 @@ const list=a=>`<ul>${a.map(t=>`<li>${fmtScen(t)}</li>`).join("")}</ul>`;
 function extra(n,k){
  const {t, rows, hexes}=currentTypeData();
  const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent.replace(/^核心/,""));
- const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦象":rows.some(p=>p[1]===n)?"慣性卦象":"成長卦象";
+ const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦象":rows.some(p=>p[1]===n)?"照平常做法的卦象":"改變做法的卦象";
  const paths=rows.map((r,area)=>[r[0],r[1],r[3],area]).filter(p=>p.slice(0,3).includes(n));
  const route=paths.flatMap(([st,h,g,area])=>{
   const to=(x,tp)=>`${AREAS[area]}路線（${t+1} 型）：${st} → ${x}（${tp}，變${diff(st,x)}）`;
   return starts?[to(h,"慣性"),to(g,"成長")]:[n===h?to(h,"慣性"):to(g,"成長")]});
  const [st,h,g]=paths[0];
  let warnTitle, warn;
- if(kind==="慣性卦象"){warnTitle=`可轉向成長卦象 ${g}：出現這些事代表在鬆動`;warn=scen(g,k)}
+ if(kind==="照平常做法的卦象"){warnTitle=`可轉向改變做法的卦象 ${g}：出現這些事代表在鬆動`;warn=scen(g,k)}
  else{const back=[...new Set(paths.map(p=>p[1]))];warnTitle=`退回提醒：留意是否走向 ${back.join("、")}`;warn=back.flatMap(x=>scen(x,k))}
  return `<h3>你的依據</h3>${list(why)}
  <h3>位置與路線</h3><p>在 ${t+1} 型（${TYPES[t]}）的結構中，${n}卦是<b>${kind}</b>。</p>${list(route)}
@@ -799,8 +799,8 @@ function judge(){
   if(total>=3){
    const picked=hexes.filter((_,i)=>cnt[i]===1);
    const d=distText(picked);
-   $("cresult").innerHTML=`<section class="k-next" style="grid-column:1/-1"><p class="k-next">過渡觀察・已勾選 ${total} 項（尚未勾中核心題）</p><h2 class="k-next">處境較多元／過渡中</h2><p>你勾選的近況分散在不同卦象（<b>${picked.join("、")}</b>），且尚未勾中任何金色核心判卦題。</p><p>方向分布：<b class="k-now">起點卦象 ${d.stN} 項</b>・<b class="k-habit">慣性卦象 ${d.hN} 項</b>・<b class="k-adj">成長卦象 ${d.gN} 項</b>。建議回看上方<b class="k-core">金色核心問題</b>，更能精準定卦。</p><div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦摘要</button></div></section>`;
-   SUMMARIES.test=`【現況定卦紀錄】${today}\n型號：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：處境較多元／過渡中（已選 ${total} 項，未命中核心題）\n涉及卦象：${picked.join("、")}（起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}）`;
+   $("cresult").innerHTML=`<section class="k-next" style="grid-column:1/-1"><p class="k-next">過渡觀察・已勾選 ${total} 項（尚未勾中核心題）</p><h2 class="k-next">處境較多元／過渡中</h2><p>你勾選的近況分散在不同卦象（<b>${picked.join("、")}</b>），且尚未勾中任何金色核心判卦題。</p><p>方向分布：<b class="k-now">起點卦象 ${d.stN} 項</b>・<b class="k-habit">照平常做法的卦象 ${d.hN} 項</b>・<b class="k-adj">改變做法的卦象 ${d.gN} 項</b>。建議回看上方<b class="k-core">金色核心問題</b>，更能精準定卦。</p><div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦摘要</button></div></section>`;
+   SUMMARIES.test=`【現況定卦紀錄】${today}\n個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：處境較多元／過渡中（已選 ${total} 項，未命中核心題）\n涉及卦象：${picked.join("、")}（起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}）`;
    return;
   }
   $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>線索不足</h2><p>目前勾選較少且尚未命中金色核心題，建議憑直覺勾選 4～8 項最貼近最近兩週的描述。</p></section>`;
@@ -814,8 +814,8 @@ function judge(){
  if(maxPts===2&&win.length>3){
   const d=distText(win);
   const hints=pairs.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
-  $("cresult").innerHTML=`<section class="k-core" style="grid-column:1/-1"><p class="k-core">多項核心訊號同時浮現・共 ${win.length} 卦</p><h2 class="k-core">處境正處於多向交會</h2><p>你同時勾中了 ${win.length} 題金色核心問題（<b>${win.join("、")}</b>），尚無單一卦象同時命中內外兩題。</p><p>核心方向分布：<b class="k-now">起點卦象 ${d.stN} 卦</b>・<b class="k-habit">慣性卦象 ${d.hN} 卦</b>・<b class="k-adj">成長卦象 ${d.gN} 卦</b>。建議補勾對應的另一半描述，或從中挑選 1～3 個最貼近本週的核心題。</p>${hints}<div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦摘要</button></div></section>`;
-  SUMMARIES.test=`【現況定卦紀錄】${today}\n型號：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：多項核心訊號交會（${win.join("、")}）\n方向分布：起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}`;
+  $("cresult").innerHTML=`<section class="k-core" style="grid-column:1/-1"><p class="k-core">多項核心訊號同時浮現・共 ${win.length} 卦</p><h2 class="k-core">處境正處於多向交會</h2><p>你同時勾中了 ${win.length} 題金色核心問題（<b>${win.join("、")}</b>），尚無單一卦象同時命中內外兩題。</p><p>核心方向分布：<b class="k-now">起點卦象 ${d.stN} 卦</b>・<b class="k-habit">照平常做法的卦象 ${d.hN} 卦</b>・<b class="k-adj">改變做法的卦象 ${d.gN} 卦</b>。建議補勾對應的另一半描述，或從中挑選 1～3 個最貼近本週的核心題。</p>${hints}<div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦摘要</button></div></section>`;
+  SUMMARIES.test=`【現況定卦紀錄】${today}\n個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：多項核心訊號交會（${win.join("、")}）\n方向分布：起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}`;
   return;
  }
 
@@ -844,13 +844,13 @@ function judge(){
  // 建立純文字複製摘要
  const winLines=win.map(n=>{
   const b=bitsOf(n), f=hexFullName(b), r=I[f.n-1];
-  const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦象":rows.some(p=>p[1]===n)?"慣性卦象":"成長卦象";
+  const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦象":rows.some(p=>p[1]===n)?"照平常做法的卦象":"改變做法的卦象";
   const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent.replace(/^核心/,""));
   return `- 第 ${f.n} 卦 ${f.full}（${r[0]}｜${kind}）\n  依據：${why.join("；")}\n  【${AREAS[k]}】一般意思：${r[k+1]}\n  本週一件事：${WEEK[n][k]}`;
  });
  SUMMARIES.test=[
   `【易經九型現況定卦紀錄】${today}`,
-  `型號：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}｜判定方式：${isDouble?"雙重符合（含核心題）":"核心題優先判定"}`,
+  `個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}｜判定方式：${isDouble?"雙重符合（含核心題）":"核心題優先判定"}`,
   ...winLines,
   secCore.length?`次要核心訊號：${secCore.join("、")}`:""
  ].filter(Boolean).join("\n");
@@ -872,7 +872,7 @@ $("clearC").onclick=()=>{
 };
 $("judge").onclick=judge;
 
-// 三處型號與兩處主題完全同步
+// 三處個性類型與兩處主題完全同步
 [...$("type").options].forEach(o=>$("type2").add(new Option(o.text,o.value)));
 function syncType(val){
  $("type").value=val;
@@ -927,13 +927,13 @@ TOPICS.slice(0,24).forEach((x,i)=>$("inner").add(new Option(x[0],i))); $("inner"
 syncType("0"); syncArea("24");
 paint();
 
-const scenes4="事情發展 重大選擇 行動時機 進退取捨 困境突破 事業工作 財務經營 愛情感情 婚姻伴侶 人際互動 家庭親子 學習成長 環境變動 風險與危機 自我認識 人生方向".split(" ");
-const modes4="現況 趨勢 原因 阻礙 機會 時機 選擇 進退 風險 關係 行動 成長".split(" ");
-const prompts4=["目前有哪些重要因素？","有哪些可能變化值得準備？","哪些根源需要檢視？","哪些阻礙需要處理？","可能忽略了哪些機會？","行動前需要哪些條件？","如何比較選項及代價？","如何評估繼續投入或退出？","哪些風險需要優先評估？","如何改善相關人際互動？","現在可以採取哪些具體行動？","需要培養哪些能力？"];
+const scenes4="事情的進展 拿不定主意 何時開始 要不要繼續 遇到困難 工作事業 金錢收入 戀愛感情 夫妻相處 與人相處 家庭孩子 讀書學習 搬家或換環境 遇到危機 了解自己 未來方向".split(" ");
+const modes4="現在怎樣 接下來如何 為什麼 卡在哪 有何機會 何時行動 怎麼選 要不要繼續 注意什麼 如何相處 怎麼做 如何進步".split(" ");
+const prompts4=["現在最需要注意什麼？","有哪些可能變化值得準備？","為什麼會遇到這個問題？","哪些阻礙需要處理？","可能忽略了哪些機會？","行動前需要哪些條件？","我該怎麼選比較好？","我該繼續努力，還是換個方向？","哪些風險需要優先評估？","如何改善相關人際互動？","現在可以採取哪些具體行動？","需要培養哪些能力？"];
 const sceneMap4=[24,46,46,46,47,28,31,33,34,39,36,41,43,47,23,26];
 const periods4=["目前","未來一週","未來一個月","未來三個月","未來半年","未來一年","長期人生方向"];
 [["scene4",scenes4],["mode4",modes4],["period4",periods4]].forEach(([id,arr])=>arr.forEach((x,i)=>$(id).add(new Option(x,i))));
-function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+$ ("scene4").value]}」，以${periods4[+$ ("period4").value]}為反思範圍，${prompts4[+$ ("mode4").value]}`;$("preview4").textContent=q;$("quality4").textContent=/癌症|死亡|股票|樂透|官司|自殺|背叛|疾病/.test(e)?"提醒：不可用卦象判定疾病、他人行為、投資或法律結果；請核對事實並尋求專業協助。":e.length<4?"建議補充一件具體事件，避免同時詢問多件事。":"已包含事件、時間及提問目的；仍需以事實檢驗。";return q}
+function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+$ ("scene4").value]}」，想了解${periods4[+$ ("period4").value]}的情況，${prompts4[+$ ("mode4").value]}`;$("preview4").textContent=q;$("quality4").textContent=/癌症|死亡|股票|樂透|官司|自殺|背叛|疾病/.test(e)?"提醒：不可用卦象判定疾病、他人行為、投資或法律結果；請核對事實並尋求專業協助。":e.length<4?"建議補充一件發生了什麼事，避免同時詢問多件事。":"已包含事件、時間及我想知道什麼；仍需以事實檢驗。";return q}
 ["scene4","mode4","period4","event4"].forEach(id=>$(id).addEventListener("input",preview4));
 $("apply4").onclick=()=>{syncArea(String(sceneMap4[+$ ("scene4").value]));$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));};
 const cast4=cast;$("go").onclick=()=>{cast4();const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];$("out").insertAdjacentHTML("beforeend",`<section class="link-card k-adj"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section>`);};
