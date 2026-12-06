@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}.coin4{display:inline-block;border:2px solid #b78b38;border-radius:50%;padding:8px;color:var(--fg);background:var(--card)}#nav4{border:2px solid var(--now)}#nav4 label{display:block;margin-bottom:8px}</style>
-<title>易經 × 九型人格 48 大內外人生主題智慧導航 v4.1</title>
+<title>易經 × 九型人格智慧人生起卦工作室 v4.2 — 人生現況、生活檢視與改善行動整合版</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -105,7 +105,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格 48 大內外人生主題智慧導航 v4.1</h1>
+ <h1>易經 × 九型人格智慧人生起卦工作室 v4.2 — 人生現況、生活檢視與改善行動整合版</h1>
  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
 </div>
 <div class="legend" aria-label="顏色說明">
@@ -118,10 +118,11 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
  <span style="color:var(--core)">金：核心問題</span>
 </div>
 <nav class="tabs" role="tablist" aria-label="功能分頁">
- <button type="button" role="tab" data-tab="cast" aria-selected="true" aria-controls="panel-cast">智慧人生起卦</button>
- <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">改善現況的方法</button>
- <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">看看我目前的狀況</button>
-</nav>
+ <button type="button" role="tab" data-tab="cast" aria-selected="true" aria-controls="panel-cast">問事情</button>
+ <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">了解自己的現況</button>
+ <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">找改善方法</button>
+ <button type="button" role="tab" data-tab="plan" aria-selected="false" aria-controls="panel-plan">綜合分析與行動建議</button>
+</nav><p id="progress42" aria-live="polite"></p>
 
 <div id="panel-cast" class="panel" role="tabpanel">
  <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從48 大主題任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示目前主題解讀，並同步對照你所選的九型人格視角。</p>
@@ -168,7 +169,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
  <div class="out" id="cresult" aria-live="polite"></div>
 </div>
 
-<footer>紅色為變爻（老陰、老陽），之卦（象徵性轉變方向）是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。24 主題內容為原四領域路線的主題化規則延伸，非獨立驗證的人格模型。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
+<div id="panel-plan" class="panel" role="tabpanel" hidden><h2>把想法變成行動</h2><p>整合目前同一主題的結果。未完成的步驟會清楚標示，不會假裝已有結果。</p><div id="combined42"></div><h3>我的七天行動計畫</h3><p>依現實情況調整，勾選完成的事項。內容只保留在本次開啟期間。</p><div id="days42"></div><label>我想補充的事情<textarea id="note42" rows="3" style="width:100%"></textarea></label><button id="copy42" type="button">複製綜合分析與行動計畫</button><p id="copyStatus42" aria-live="polite"></p></div><footer>紅色為變爻（老陰、老陽），之卦（象徵性轉變方向）是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。24 主題內容為原四領域路線的主題化規則延伸，非獨立驗證的人格模型。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -198,7 +199,7 @@ function switchTab(name){
   const on=btn.dataset.tab===name;
   btn.setAttribute("aria-selected",on?"true":"false");
  });
- ["cast","route","test"].forEach(p=>{$("panel-"+p).hidden=p!==name});
+ ["cast","route","test","plan"].forEach(p=>{$("panel-"+p).hidden=p!==name});
 }
 document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
  btn.onclick=()=>switchTab(btn.dataset.tab);
@@ -698,8 +699,8 @@ const PAIR_BY_TYPE=[
 // 依目前選定的個性類型動態取得該型「現況定卦」的卦象清單與路線
 function currentTypeData(){
  const t=+$("type3").value;
- const rows=R[t];
- const r=rows[+$ ("carea").value]; const hexes=[...new Set([r[0],r[1],r[3]])];
+ const r=R[t][+$ ("carea").value];
+ const rows=[r]; const hexes=[...new Set([r[0],r[1],r[3]])];
  return {t, rows, hexes};
 }
 
@@ -803,7 +804,7 @@ function judge(){
    SUMMARIES.test=`【現況定卦紀錄】${today}\n個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：處境較多元／過渡中（已選 ${total} 項，未命中核心題）\n涉及卦象：${picked.join("、")}（起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}）`;
    return;
   }
-  $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>線索不足</h2><p>目前勾選較少且尚未命中金色核心題，建議憑直覺勾選 4～8 項最貼近最近兩週的描述。</p></section>`;
+  $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>線索不足</h2><p>目前勾選較少且尚未命中金色核心題，建議憑直覺勾選符合的項目最貼近最近兩週的描述。</p></section>`;
   SUMMARIES.test="";
   return;
  }
@@ -837,10 +838,6 @@ function judge(){
  $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(cardLabel,b).replace("</section>",explain(b,"此卦的一般意思：")+extra(n,k)+"</section>")}).join("")+secNote+copyBar;
  asked=keep;
 
- const focus=k>=0?k:+$("area").value, inner=$("inner").value==="auto"?(focus>=24?RECOMMEND[focus-24]:focus):+$("inner").value;
- const it=TOPICS[inner], ot=TOPICS[focus], profile=P[+$("type2").value][0];
- const dual=`主要主題：${ot[0]}；內在人格：${it[0]}；人格傾向：${profile}；卦象反思：${I[hexFullName(a).n-1][0]}；內在探索：${it[1]}、${it[2]}；現實行動：${ot[3]}；人格練習：${it[3]}。`;
- $("out").insertAdjacentHTML("afterbegin",`<section class="link-card k-me"><h2>內外雙重智慧分析</h2><p>${escHtml(dual)}</p><p>以上是規則式反思，不是預測。健康、法律、財務與安全問題須依現實證據及專業意見處理。</p></section>`);
  // 建立純文字複製摘要
  const winLines=win.map(n=>{
   const b=bitsOf(n), f=hexFullName(b), r=I[f.n-1];
@@ -881,6 +878,7 @@ function syncType(val){
  route();detail();fill();checks();
 }
 function syncArea(val){
+ AREAS.forEach((_,i)=>{if(i!==+val)$("q"+i).value=""});
  $("group").value=groupOf(+val);showGroup();
  $("area").value=val;
  $("carea").value=val;
@@ -938,5 +936,24 @@ function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+
 $("apply4").onclick=()=>{syncArea(String(sceneMap4[+$ ("scene4").value]));$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));};
 const cast4=cast;$("go").onclick=()=>{cast4();const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];$("out").insertAdjacentHTML("beforeend",`<section class="link-card k-adj"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section>`);};
 preview4();
+// 整合流程：以同一個性與主題為範圍，保留結果快照。
+const key42=()=>[$("type").value,$("area").value,$("inner").value,$("customQ").value,...AREAS.map((_,i)=>$("q"+i).value)].join("|");
+let context42=key42(), saved42={cast:"",test:"",route:""};
+const days42=["寫下事情的經過，分開事實與猜測。","列出自己最在意的事情與擔心。","找出兩個可行做法，寫下各自的代價。","向可信任的人請教，核對重要資訊。","嘗試一個小而安全的新做法。","記錄實際結果，看看哪些地方需要調整。","回顧這一週，決定下一步及需要的協助。"];
+function reset42(){saved42={cast:"",test:"",route:""};$("note42").value="";$("days42").innerHTML="";context42=key42();}
+function ensure42(){if(context42!==key42())reset42()}
+function render42(){ensure42();const k=+$('area').value;const r=R[+$('type').value][k];$("progress42").textContent=`目前主題：${AREAS[k]} ｜ 已完成 ${Object.values(saved42).filter(Boolean).length}/3 步`;
+$("combined42").innerHTML=[["問事情","cast"],["了解自己的現況","test"],["找改善方法","route"]].map(([label,key])=>`<section><h3>${label}</h3><p style="white-space:pre-wrap">${escHtml(saved42[key]||"尚未完成，可先前往該分頁。")}</p><button type="button" class="jump-btn" data-next42="${key}">前往${label}</button></section>`).join("");
+if(!$("days42").children.length){const tasks=days42.slice();tasks[4]=`嘗試一個小而安全的新做法：${TOPICS[k][3]}。`;if(saved42.route)tasks[5]=`回顧新做法：${WEEK[r[3]][k]}。`;$("days42").innerHTML=tasks.map((t,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox"> 第${i+1}天：${escHtml(t)}</label>`).join("");}}
+function next42(id,label,target){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.next42=target;$(id).append(b)}
+next42("panel-cast","下一步：了解自己的現況","test");next42("panel-test","下一步：找改善方法","route");
+const rb=document.createElement("button");rb.type="button";rb.textContent="採用改善方向，前往行動計畫";$("panel-route").append(rb);rb.onclick=()=>{ensure42();saved42.route=SUMMARIES.route;$("days42").innerHTML="";switchTab("plan");render42()};
+const oldGo42=$("go").onclick;$("go").onclick=()=>{ensure42();oldGo42();saved42.cast=SUMMARIES.cast;render42()};
+const oldJudge42=$("judge").onclick;$("judge").onclick=()=>{ensure42();oldJudge42();saved42.test=SUMMARIES.test;render42()};
+$("checks").addEventListener("change",()=>{saved42.test="";render42()});$("clearC").addEventListener("click",()=>{saved42.test="";render42()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next42]");if(b){switchTab(b.dataset.next42);render42()}else if(e.target.closest("[data-tab]"))render42()});
+document.addEventListener("change",()=>render42());$("customQ").addEventListener("input",render42);
+$("copy42").onclick=()=>{ensure42();const text=["綜合分析與行動建議",AREAS[+$('area').value],...Object.entries(saved42).map(([k,v])=>({cast:"問事情",test:"了解自己的現況",route:"找改善方法"}[k])+"：\n"+(v||"尚未完成")),...Array.from($("days42").children).map(l=>(l.querySelector("input").checked?"✓ ":"□ ")+l.textContent),$("note42").value,"僅供反思，不作預測或診斷。"].join("\n\n");const done=()=>$("copyStatus42").textContent="已複製";if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));else fallbackCopy(text,done)};
+render42();
 </script>
 </html>
