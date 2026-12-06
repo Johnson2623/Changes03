@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}.coin4{display:inline-block;border:2px solid #b78b38;border-radius:50%;padding:8px;color:var(--fg);background:var(--card)}#nav4{border:2px solid var(--now)}#nav4 label{display:block;margin-bottom:8px}</style>
-<title>易經 × 九型人格智慧人生起卦工作室 v4.2 — 人生現況、生活檢視與改善行動整合版</title>
+<title>易經 × 九型人格智慧人生起卦工作室 v4.3 — 個性智慧預設推薦版</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -105,7 +105,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格智慧人生起卦工作室 v4.2 — 人生現況、生活檢視與改善行動整合版</h1>
+ <h1>易經 × 九型人格智慧人生起卦工作室 v4.3 — 個性智慧預設推薦版</h1>
  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
 </div>
 <div class="legend" aria-label="顏色說明">
@@ -601,7 +601,7 @@ const OLDTQ=[
  ]
 ];
 const everydayTypes=["太要求自己","太在意別人的需要","太在意成果","太在意感受","想太久才行動","擔心太多","急著找新選擇","太想自己做主","怕起衝突"]; const TQ=TYPES.map((type,t)=>TOPICS.map(([n,a,b,c])=>[`關於${n}，我會不會${everydayTypes[t]}？`,`這件事讓我最在意什麼？`,`我有沒有聽聽別人的想法？`,`我可以找誰幫忙？`,`我可以怎麼${b}？`,`今天我能先做什麼？`]));
-const KIND=["渴望","恐懼","盲點","需要","卡關","突破"];
+const KIND=["平常的做法","在意的事","其他想法","找人幫忙","遇到的困難","下一步"];
 function fill(){
  const t=+$("type").value;
  AREAS.forEach((_,k)=>{const el=$("q"+k);while(el.children.length>1)el.lastElementChild.remove();
@@ -933,7 +933,7 @@ const periods4=["目前","未來一週","未來一個月","未來三個月","未
 [["scene4",scenes4],["mode4",modes4],["period4",periods4]].forEach(([id,arr])=>arr.forEach((x,i)=>$(id).add(new Option(x,i))));
 function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+$ ("scene4").value]}」，想了解${periods4[+$ ("period4").value]}的情況，${prompts4[+$ ("mode4").value]}`;$("preview4").textContent=q;$("quality4").textContent=/癌症|死亡|股票|樂透|官司|自殺|背叛|疾病/.test(e)?"提醒：不可用卦象判定疾病、他人行為、投資或法律結果；請核對事實並尋求專業協助。":e.length<4?"建議補充一件發生了什麼事，避免同時詢問多件事。":"已包含事件、時間及我想知道什麼；仍需以事實檢驗。";return q}
 ["scene4","mode4","period4","event4"].forEach(id=>$(id).addEventListener("input",preview4));
-$("apply4").onclick=()=>{syncArea(String(sceneMap4[+$ ("scene4").value]));$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));};
+$("apply4").onclick=()=>{$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));};
 const cast4=cast;$("go").onclick=()=>{cast4();const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];$("out").insertAdjacentHTML("beforeend",`<section class="link-card k-adj"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section>`);};
 preview4();
 // 整合流程：以同一個性與主題為範圍，保留結果快照。
@@ -955,5 +955,33 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-next42]");
 document.addEventListener("change",()=>render42());$("customQ").addEventListener("input",render42);
 $("copy42").onclick=()=>{ensure42();const text=["綜合分析與行動建議",AREAS[+$('area').value],...Object.entries(saved42).map(([k,v])=>({cast:"問事情",test:"了解自己的現況",route:"找改善方法"}[k])+"：\n"+(v||"尚未完成")),...Array.from($("days42").children).map(l=>(l.querySelector("input").checked?"✓ ":"□ ")+l.textContent),$("note42").value,"僅供反思，不作預測或診斷。"].join("\n\n");const done=()=>$("copyStatus42").textContent="已複製";if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));else fallbackCopy(text,done)};
 render42();
+
+// 個性推薦僅在首次開啟及實際變更個性時套用；不干預隨機起卦。
+const defaults43=[
+ [27,3,5,3,2,"工作上遇到不符合自己期待的情況","我是不是太要求自己，反而讓工作卡住了？"],
+ [39,17,9,9,2,"常常幫別人卻忘了自己的需要","我該怎麼照顧別人，也照顧自己？"],
+ [29,11,5,4,3,"想在工作上有更好的表現","除了工作成果，我還應該重視什麼？"],
+ [33,6,7,9,2,"希望在感情中被理解","我該如何說出自己的感受和需要？"],
+ [26,21,15,10,3,"想了很久卻還沒有開始","我現在可以先做哪一件小事？"],
+ [28,8,1,6,3,"面對新的工作機會有些擔心","我該如何比較選擇，分清真正的風險和擔心？"],
+ [30,21,2,5,3,"有新的計畫想開始","我該先做好哪些準備，才能把計畫做完？"],
+ [42,19,9,9,2,"與別人合作時意見不同","我該如何聽取別人的想法並一起做決定？"],
+ [34,16,8,9,2,"與另一半意見不同卻不想爭吵","我該如何溫和地說出自己的想法？"]
+];
+const hint43=document.createElement('p');hint43.className='k-me';hint43.textContent='依個性推薦的起始選項，可自由修改，不代表你的實際處境。';$('type2').parentElement.after(hint43);
+function recommend43(){
+ const t=+$('type2').value,d=defaults43[t];if(!d)return;
+ $('clearQ').click();syncArea(String(d[0]));$('inner').value=String(d[1]);
+ $('scene4').value=String(d[2]);$('mode4').value=String(d[3]);$('period4').value=String(d[4]);
+ // 事件僅作提示，不替使用者捏造經歷。
+ $('event4').value='';$('event4').placeholder='例如：'+d[5];
+ const sel=$('q'+d[0]);if(!Array.from(sel.options).some(o=>o.value===d[6]))sel.add(new Option('個性推薦｜'+d[6],d[6]),1);
+ sel.value=d[6];$('customQ').value='';updateQHint();preview4();$('coins4').innerHTML='';
+ hint43.textContent='依「'+TYPES[t]+'」推薦：'+AREAS[d[0]]+'。可自行更改任何選項。';
+ render42();
+}
+let lastType43=$('type2').value;
+for(const id of ['type','type2','type3']){const old=$(id).onchange;$(id).onchange=()=>{const changed=$(id).value!==lastType43;old();lastType43=$('type2').value;if(changed)recommend43();};}
+recommend43();
 </script>
 </html>
