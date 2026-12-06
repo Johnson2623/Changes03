@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}.coin4{display:inline-block;border:2px solid #b78b38;border-radius:50%;padding:8px;color:var(--fg);background:var(--card)}#nav4{border:2px solid var(--now)}#nav4 label{display:block;margin-bottom:8px}</style>
-<title>易經 × 九型人格智慧人生起卦工作室 v4.3 — 個性智慧預設推薦版</title>
+<title>易經 × 九型人格智慧人生起卦工作室 v5.2 — 完整六十四卦生活現況與人格成長智慧評估版</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -105,7 +105,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格智慧人生起卦工作室 v4.3 — 個性智慧預設推薦版</h1>
+ <h1>易經 × 九型人格智慧人生起卦工作室 v5.2 — 完整六十四卦生活現況與人格成長智慧評估版</h1>
  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
 </div>
 <div class="legend" aria-label="顏色說明">
@@ -156,11 +156,11 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
   <label>個性類型<select id="type3"></select></label>
   <label>主題<select id="carea"></select></label>
  </div>
- <div class="bar">
-  <div class="bar-info"><span id="ccount">已勾選 0 項（依實際經驗勾選，不必湊數）</span><span class="core-hint">金色問題是核心問題</span></div>
+ <label>想回答多少問題？<select id="mode44"><option value="32">快速了解（32題）</option><option value="64" selected>一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><div class="bar">
+  <div class="bar-info"><span id="ccount">已勾選 0 項（依實際經驗勾選，不必湊數）</span><span class="core-hint">全部題目等權；不確定及不適用不計分</span></div>
   <div class="bar-acts">
-   <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看核心題</label>
-   <button type="button" class="sub" id="clearC">清除勾選</button>
+   <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看未回答題</label>
+   <button type="button" class="sub" id="clearC">清除回答</button>
   </div>
  </div>
  <div id="checks" style="margin:8px 0 12px"></div>
@@ -711,157 +711,29 @@ function fmtScen(text){
  const p=text.split("｜");
  return p.length>1?`<b class="ck-k">【${p[0]}】</b>${p[1]}`:text;
 }
-function updateCheckCount(){
- const checked=[...document.querySelectorAll("#checks input:checked")];
- const n=checked.length, coreN=checked.filter(x=>x.dataset.core==="1").length;
- const cc=$("ccount");
- cc.className=n?"k-me":"";
- cc.style.fontWeight=n?"700":"";
- cc.textContent=n?`已勾選 ${n} 項（含核心題 ${coreN} 項）`:"已勾選 0 項（依實際經驗勾選，不必湊數）";
- $("judge").textContent=n?`看看比較像哪一卦（已選 ${n} 項）`:"看看比較像哪一卦";
-}
-
-// 各卦最具判別力的核心題索引（0=內在念頭，1=外在行為；每卦 1 題，核心題計 2 分、一般題計 1 分）
-const CORE_J={"乾":1,"坤":1,"屯":0,"需":0,"師":1,"比":1,"小畜":0,"履":0,"泰":1,"否":0,"同人":1,"大有":1,"謙":0,"豫":0,"隨":1,"蠱":0,"觀":0,"噬嗑":1,"賁":0,"剝":0,"復":1,"大畜":0,"大過":0,"坎":0,"離":0,"咸":1,"遯":1,"大壯":0,"晉":1,"明夷":0,"蹇":0,"益":1,"夬":1,"萃":1,"升":1,"困":0,"井":1,"革":1,"鼎":1,"震":0,"艮":1,"歸妹":0,"豐":1,"旅":0,"巽":0,"兌":1,"渙":1,"節":1,"中孚":1,"小過":0,"既濟":1,"未濟":0};
-function checks(){
- const k=+$("carea").value;
- const {t, hexes}=currentTypeData();
- $("ctitle").textContent=`現況定卦・測出目前所處卦象（${t+1} 型 ${TYPES[t]}）`;
- $("cdesc").textContent=`不抽卦，改用最近兩週實際發生的事，推估比較像 ${t+1} 型（${TYPES[t]}）路線中的哪一卦（共 ${hexes.length*2} 題；金色 ${hexes.length} 題為核心判卦問題，計分權重較高）。勾選內容不會儲存。`;
- const len=hexes.length;
- let idx=0;
- $("checks").innerHTML=[0,1].flatMap(j=>hexes.map((_,i)=>{
-  const h=(i+j)%len;
-  const name=hexes[h];
-  const no=String(++idx).padStart(2,"0");
-  const isCore=(CORE_J[name]??0)===j;
-  return `<label class="ck${isCore?" ck-core":""}"><input type="checkbox" value="${h}" data-core="${isCore?1:0}"><span class="ck-no">${no}</span><span>${isCore?'<span class="core-tag">核心</span>':""}${fmtScen(SCEN[name][k][j])}</span></label>`;
- })).join("");
- $("cresult").innerHTML="";
- $("cstale").style.display="none";
- SUMMARIES.test="";
- updateCheckCount();
-}
-
 const scen=(name,k)=>SCEN[name][k];
 const diff=(x,y)=>{const a=bitsOf(x),b=bitsOf(y);return [0,1,2,3,4,5].filter(i=>(a^b)>>i&1).map(i=>POS[i]+"爻").join("、")};
 const list=a=>`<ul>${a.map(t=>`<li>${fmtScen(t)}</li>`).join("")}</ul>`;
-
-function extra(n,k){
- const {t, rows, hexes}=currentTypeData();
- const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent.replace(/^核心/,""));
- const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦象":rows.some(p=>p[1]===n)?"照平常做法的卦象":"改變做法的卦象";
- const paths=rows.map((r,area)=>[r[0],r[1],r[3],area]).filter(p=>p.slice(0,3).includes(n));
- const route=paths.flatMap(([st,h,g,area])=>{
-  const to=(x,tp)=>`${AREAS[area]}路線（${t+1} 型）：${st} → ${x}（${tp}，變${diff(st,x)}）`;
-  return starts?[to(h,"慣性"),to(g,"成長")]:[n===h?to(h,"慣性"):to(g,"成長")]});
- const [st,h,g]=paths[0];
- let warnTitle, warn;
- if(kind==="照平常做法的卦象"){warnTitle=`可轉向改變做法的卦象 ${g}：出現這些事代表在鬆動`;warn=scen(g,k)}
- else{const back=[...new Set(paths.map(p=>p[1]))];warnTitle=`退回提醒：留意是否走向 ${back.join("、")}`;warn=back.flatMap(x=>scen(x,k))}
- return `<h3>你的依據</h3>${list(why)}
- <h3>位置與路線</h3><p>在 ${t+1} 型（${TYPES[t]}）的結構中，${n}卦是<b>${kind}</b>。</p>${list(route)}
- <h3>本週一件事</h3><p><b>${WEEK[n][k]}。</b></p>
- <h3>${warnTitle}</h3>${list(warn)}`;
-}
-
-function judge(){
- const k=+$("carea").value;
- const {t, rows, hexes}=currentTypeData();
- const cnt=Array(hexes.length).fill(0), coreHit=Array(hexes.length).fill(0);
- document.querySelectorAll("#checks input:checked").forEach(x=>{
-  const idx=+x.value;
-  cnt[idx]++;
-  if(x.dataset.core==="1")coreHit[idx]=1;
- });
- // 核心題計 2 分、一般題計 1 分（雙重符合含核心題 = 3 分；單勾核心題 = 2 分；單勾一般題 = 1 分）
- const pts=hexes.map((_,i)=>cnt[i]+coreHit[i]);
- const total=cnt.reduce((s,v)=>s+v,0);
- const maxPts=Math.max(...pts);
- $("cstale").style.display="none";
-
- if(total===0){
-  $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>尚未勾選項目</h2><p>請先從上方勾選貼近最近兩週的描述（建議 4～8 項，可優先留意金色核心問題）。</p></section>`;
-  SUMMARIES.test="";
-  return;
- }
-
- const pairs=PAIR_BY_TYPE[t]||[];
- const today=new Date().toLocaleDateString("zh-TW");
- const distText=listHex=>{
-  const stN=listHex.filter(n=>rows.some(r=>r[0]===n)).length;
-  const hN=listHex.filter(n=>rows.some(r=>r[1]===n)).length;
-  const gN=listHex.filter(n=>rows.some(r=>r[3]===n)).length;
-  return {stN,hN,gN};
- };
-
- // 情境 1：只勾了一般題（maxPts === 1）
- if(maxPts<2){
-  if(total>=3){
-   const picked=hexes.filter((_,i)=>cnt[i]===1);
-   const d=distText(picked);
-   $("cresult").innerHTML=`<section class="k-next" style="grid-column:1/-1"><p class="k-next">過渡觀察・已勾選 ${total} 項（尚未勾中核心題）</p><h2 class="k-next">處境較多元／過渡中</h2><p>你勾選的近況分散在不同卦象（<b>${picked.join("、")}</b>），且尚未勾中任何金色核心判卦題。</p><p>方向分布：<b class="k-now">起點卦象 ${d.stN} 項</b>・<b class="k-habit">照平常做法的卦象 ${d.hN} 項</b>・<b class="k-adj">改變做法的卦象 ${d.gN} 項</b>。建議回看上方<b class="k-core">金色核心問題</b>，更能精準定卦。</p><div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦摘要</button></div></section>`;
-   SUMMARIES.test=`【現況定卦紀錄】${today}\n個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：處境較多元／過渡中（已選 ${total} 項，未命中核心題）\n涉及卦象：${picked.join("、")}（起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}）`;
-   return;
-  }
-  $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>線索不足</h2><p>目前勾選較少且尚未命中金色核心題，建議憑直覺勾選符合的項目最貼近最近兩週的描述。</p></section>`;
-  SUMMARIES.test="";
-  return;
- }
-
- const win=hexes.filter((_,i)=>pts[i]===maxPts);
-
- // 情境 2：未有雙重符合，但勾中了 4 個以上金色核心題
- if(maxPts===2&&win.length>3){
-  const d=distText(win);
-  const hints=pairs.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
-  $("cresult").innerHTML=`<section class="k-core" style="grid-column:1/-1"><p class="k-core">多項核心訊號同時浮現・共 ${win.length} 卦</p><h2 class="k-core">處境正處於多向交會</h2><p>你同時勾中了 ${win.length} 題金色核心問題（<b>${win.join("、")}</b>），尚無單一卦象同時命中內外兩題。</p><p>核心方向分布：<b class="k-now">起點卦象 ${d.stN} 卦</b>・<b class="k-habit">照平常做法的卦象 ${d.hN} 卦</b>・<b class="k-adj">改變做法的卦象 ${d.gN} 卦</b>。建議補勾對應的另一半描述，或從中挑選 1～3 個最貼近本週的核心題。</p>${hints}<div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦摘要</button></div></section>`;
-  SUMMARIES.test=`【現況定卦紀錄】${today}\n個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}\n判定：多項核心訊號交會（${win.join("、")}）\n方向分布：起點 ${d.stN}・慣性 ${d.hN}・成長 ${d.gN}`;
-  return;
- }
-
- // 情境 3：雙重符合（maxPts === 3）或 核心題精準浮現（maxPts === 2 且 1~3 卦）
- const keep=asked; asked={k};
- const isDouble=maxPts===3;
- const hints=pairs.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
- const secCore=isDouble?hexes.filter((_,i)=>pts[i]===2):[];
- let head="";
- if(win.length>1){
-  head=`<section class="k-warn" style="grid-column:1/-1"><p class="k-warn">需進一步辨析・${isDouble?"雙重符合同分":"核心訊號同分"}</p><h2 class="k-warn">${win.length} 卦同分</h2><p>${win.join("、")}。請回想哪一項在最近兩週最常發生。</p>${hints}</section>`;
- }else if(!isDouble){
-  head=`<section class="k-core" style="grid-column:1/-1"><p class="k-core">核心題優先判定</p><h2 class="k-core">核心訊號指向「${win[0]}」卦</h2><p>目前尚無單卦勾滿兩題，但你勾中了「${win[0]}」卦的金色核心判卦題，因此優先呈現此卦供自我觀察。</p></section>`;
- }
- const cardLabel=isDouble?"目前較像（雙重符合・含核心題）":"目前較像（核心訊號相符）";
- const secNote=secCore.length?`<section class="k-core" style="grid-column:1/-1"><p class="k-core">次要核心訊號</p><p>除主卦外，你另勾中了 <b>${secCore.join("、")}</b> 的金色核心題，可留意其交織影響。</p></section>`:"";
- const copyBar=`<div class="act-row" style="grid-column:1/-1"><button type="button" class="copy-btn" data-copy="test">📋 複製定卦結果摘要</button></div>`;
-
- $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(cardLabel,b).replace("</section>",explain(b,"此卦的一般意思：")+extra(n,k)+"</section>")}).join("")+secNote+copyBar;
- asked=keep;
-
- // 建立純文字複製摘要
- const winLines=win.map(n=>{
-  const b=bitsOf(n), f=hexFullName(b), r=I[f.n-1];
-  const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦象":rows.some(p=>p[1]===n)?"照平常做法的卦象":"改變做法的卦象";
-  const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent.replace(/^核心/,""));
-  return `- 第 ${f.n} 卦 ${f.full}（${r[0]}｜${kind}）\n  依據：${why.join("；")}\n  【${AREAS[k]}】一般意思：${r[k+1]}\n  本週一件事：${WEEK[n][k]}`;
- });
- SUMMARIES.test=[
-  `【易經九型現況定卦紀錄】${today}`,
-  `個性類型：${t+1} 型 ${TYPES[t]}｜主題：${AREAS[k]}｜判定方式：${isDouble?"雙重符合（含核心題）":"核心題優先判定"}`,
-  ...winLines,
-  secCore.length?`次要核心訊號：${secCore.join("、")}`:""
- ].filter(Boolean).join("\n");
-}
-
+const habits44=[
+['把事情做好','要求每件事都符合標準','接受小缺點'],['照顧別人的需要','勉強自己答應別人','說出自己的需要'],['把目標完成','只用成果衡量自己','重視休息與真實感受'],['重視自己的感受','反覆想著不如意的事','接納平凡的日子'],['先弄清楚事情','一直蒐集資料而不行動','先試一個小步驟'],['先確認安全','反覆擔心最壞的情況','分清事實與猜測'],['尋找新的可能','遇到無聊就換方向','把手上的事情做完'],['自己承擔責任','急著替別人做決定','先聽別人的想法'],['維持大家和氣','為避免爭執而不說話','溫和說出自己的意見']];
+const frames44=[
+['我通常會{h}。','我會先想清楚自己需要什麼。','我願意花時間了解事情的來龍去脈。','我會留意自己的心情。','我會考慮身邊人的需要。','我會安排時間處理這件事。','我會先確認手邊有哪些資源。','我希望事情有清楚的方向。','我會回想以前的經驗。','我會想想這件事對生活的影響。','我會留意自己的身體感受。','我會考慮不同做法。','我會向熟悉的人了解情況。','我會留意自己的期待。','我會想清楚自己的責任。','我會記下重要資訊。','我會考慮事情的先後順序。','我會想想自己的能力範圍。','我會留意事情的變化。','我會想想自己能提供什麼幫助。'],
+['我常常{h}。','我反覆想同一件事，卻沒有新進展。','我因這件事感到煩躁。','我明知需要處理，卻一直拖延。','我很難聽進不同的意見。','我因這件事忽略了休息。','我把猜測當成事實。','我很難說出自己的真正想法。','我遇到困難就沿用舊做法。','我覺得自己沒有其他選擇。','我因這件事對別人失去耐心。','我常在事後後悔自己的反應。','我忽略了可以求助的人。','我很難停下來整理心情。','我把責任全部放在自己或別人身上。','我沒有確認資訊就做了判斷。','我因害怕不如預期而停下來。','我讓這件事影響其他生活安排。','我知道舊做法沒用卻仍繼續。','我很難接受事情不照期待發展。'],
+['我最近開始{h}。','我能說出自己真正需要什麼。','我能把事實和猜測分開。','我已嘗試一個新的小做法。','我願意聽取不同的意見。','我有安排休息時間。','我會確認重要資訊再決定。','我能平靜表達不同意見。','我會檢查做法是否有效。','我能接受暫時沒有答案。','我願意在需要時請人幫忙。','我能承認自己有做不到的事。','我會記錄實際進展。','我能在情緒平穩後再回應。','我願意調整不切實際的期待。','我會為自己的選擇負責。','我能找出下一個可行步驟。','我會尊重自己和別人的界線。','我能從不順利的經驗中學習。','我願意給自己時間慢慢改變。']];
+let items44=[];
+function updateCheckCount(){const a=[...$('checks').querySelectorAll('select')];const n=a.filter(x=>x.value==='yes').length; $('ccount').textContent=`符合 ${n} 項／${a.length} 題；已回答 ${a.filter(x=>x.value).length} 題（不必湊數）`;}
+function checks(){const k=+$('carea').value,{t,rows}=currentTypeData(),r=rows[0],n=+$('mode44').value/3;const names=[r[0],r[1],r[3]];items44=[];for(let j=0;j<n;j++)for(let g=0;g<3;g++){const i=(g+j)%3;const core=n===2?j===0:[0,3,8,12,17,19].slice(0,n===10?3:6).includes(j);let q=j<2?SCEN[names[i]][k][j].split('｜').pop().split('（請只勾選')[0]:frames44[i][j-2].replace('{h}',habits44[t][i]);if(j>=2)q=`關於${AREAS[k]}，${q}`;items44.push({g:i,core,q});} $('ctitle').textContent='了解自己的現況';$('cdesc').textContent=`最近兩週：${TYPES[t]}／${AREAS[k]}。請按實際經驗回答，金色題稍加權，不確定或不適用不計分。`; $('checks').innerHTML=items44.map((x,i)=>`<div class="ck${x.core?' ck-core':''}" style="display:block"><span>${i+1}. ${x.core?'★ ':''}${escHtml(x.q)}</span><select aria-label="第${i+1}題" data-i="${i}"><option value="">尚未回答</option><option value="yes">符合</option><option value="no">不符合</option><option value="unsure">不確定</option><option value="na">不適用</option></select></div>`).join('');$('cresult').innerHTML='';$('cstale').style.display='none';SUMMARIES.test='';updateCheckCount();}
+function judge(){const {rows}=currentTypeData(),r=rows[0],k=+$('carea').value;const names=[r[0],r[1],r[3]],labels=['原本的自己','照平常做法','改變做法'];let a=[0,0,0],b=[0,0,0],counts=[0,0,0];$('checks').querySelectorAll('select').forEach((el,i)=>{const x=items44[i],w=x.core?1.25:1;if(['yes','no'].includes(el.value)){b[x.g]+=w;counts[x.g]++;if(el.value==='yes')a[x.g]+=w;}});const p=a.map((v,i)=>b[i]?Math.round(100*v/b[i]):0);const min=Math.ceil(items44.length/3/2),enough=counts.every(v=>v>=min),max=Math.max(...p),win=p.map((v,i)=>v===max?i:-1).filter(i=>i>=0);let msg=!enough||max===0?'線索不足，請補充實際經驗，不必勉強回答。':win.length>1?'多種做法同時出現，暫不指定單一卦象。':p.filter(v=>v>=75).length>1?'多種做法都很常出現，建議回想不同情境，不宜強行定卦。':`較接近${labels[win[0]]}（${names[win[0]]}卦）。`;const action=WEEK[r[3]][k];$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2>${labels.map((l,i)=>`<p>${l}・${names[i]}：${counts[i]?p[i]+'%':'未有答案'}（有效回答 ${counts[i]} 題）</p><progress max="100" value="${p[i]}" style="width:100%"></progress>`).join('')}<h3>可以嘗試的做法</h3><p>${escHtml(action)}</p><p>分數是回答符合比例，不是人格診斷或預測機率。</p><button class="copy-btn" data-copy="test">複製摘要</button></section>`;SUMMARIES.test=enough&&max>0?[AREAS[k],msg,...labels.map((l,i)=>`${l}：${p[i]}%`),`可以嘗試：${action}`].join('\n'):'';$('cstale').style.display='none';}
+$('mode44').onchange=()=>{checks();if(typeof saved42!=='undefined'){saved42.test='';render42();}};
 $("onlyCore").onchange=()=>{
  $("checks").classList.toggle("only-core",$("onlyCore").checked);
 };
 $("checks").onchange=()=>{
  updateCheckCount();
- if($("cresult").innerHTML.trim()){$("cstale").style.display="block";}
+ SUMMARIES.test=""; if($("cresult").innerHTML.trim()){$("cstale").style.display="block";}
 };
 $("clearC").onclick=()=>{
- document.querySelectorAll("#checks input:checked").forEach(x=>x.checked=false);
+ document.querySelectorAll("#checks select").forEach(x=>x.value="");
  $("cresult").innerHTML="";
  $("cstale").style.display="none";
  SUMMARIES.test="";
@@ -983,5 +855,59 @@ function recommend43(){
 let lastType43=$('type2').value;
 for(const id of ['type','type2','type3']){const old=$(id).onchange;$(id).onchange=()=>{const changed=$(id).value!==lastType43;old();lastType43=$('type2').value;if(changed)recommend43();};}
 recommend43();
+
+// v5: transparent heuristic profiles, not psychometric norms.
+const axes5=['行動力','自信心','安全感','情緒穩定','人際信任','合作能力','自主能力','適應能力','責任感','自我照顧','堅持能力','改變意願'];
+const profiles5=`554434545354 345555355445 223333343243 223344344344 335444345354 432223533343 445345445354 344455345444 334444345354 335444445454 455555455454 222222323232 445455445454 555445545454 344555345454 544444544345 344455355445 434344445455 445455445454 235444445454 543334545455 444444444444 222222323223 334344445455 444555545454 345444445454 334444445554 432233435153 222233333243 444344444445 344355344444 445445445454 235344545443 553334545345 554444545454 222233333343 344455345454 433223533344 223344343344 344444445455 334444445554 445455445455 553334545455 434344445345 445455445444 445444445455 111223223123 345455445454 544344545455 445455445455 432233434245 235444445543 345445445455 333233333343 554444545345 233333343344 344455345445 445555445444 344455445455 345444545454 445555545454 335444445454 455555455454 333344445345`.split(' ').map(x=>[...x].map(v=>(+v-1)*25));
+const prompts5=[['我會主動開始重要的事情','我會把想法化為具體步驟','我能安排第一個行動','我願意先試做一小部分','我會主動尋找機會','我會處理拖延的事項','我會為目標安排時間','我能在準備足夠時開始','我會主動提出方案','我能完成第一步','我會採取可行的行動'],['我相信自己能處理問題','我能肯定自己的努力','我能接受自己偶爾犯錯','我敢表達自己的能力','我相信自己可以學會新方法','我不必靠別人的肯定才安心','我能看見自己的長處','我敢承擔合理的挑戰','我能從失敗中重新開始','我能肯定自己的判斷','我能接受合理的批評'],['我對目前的生活有安全感','我能分清事實和猜測','我能接受合理的不確定性','我有可依靠的資源','我知道遇到問題可以找誰','我不會一直預想最壞結果','我能安心等待消息','我有基本的備用方案','我能辨認真正的風險','我對近期安排感到踏實','我能在變動中保持安心'],['我遇到挫折能慢慢冷靜','我能說出自己的感受','我能在生氣時先停一下','我能處理失望','我能接受不同意見','我能讓自己放鬆','我能分辨情緒與事實','我能在壓力下保持分寸','我能調整自己的心情','我能接受事情不如預期','我能在衝突後恢復平靜'],['我願意接受可靠的人幫助','我能向信任的人說出困難','我能遵守彼此的約定','我願意聽別人的解釋','我能建立互相信任的關係','我能適度分享自己的需要','我會核對資訊而非猜疑','我能接受善意的回饋','我能尊重他人的隱私','我能辨認可靠的支持','我能坦誠溝通'],['我願意與人分工','我會聽取不同意見','我能協調彼此的需要','我願意分享資源','我會確認共同目標','我能與人商量做法','我會尊重別人的選擇','我能在合作中說明界線','我願意承認別人的貢獻','我能處理合作分歧','我會確認分工是否公平'],['我能自己做決定','我能說出自己的需要','我能拒絕不合理要求','我能為自己的選擇負責','我會保留自己的時間','我能表達不同意見','我能選擇適合自己的方法','我能在壓力下維持界線','我會確認自己的意願','我能獨立安排生活','我能在聽取意見後自行決定'],['我能接受計畫改變','我願意嘗試替代方法','我能調整原本的安排','我能適應陌生環境','我會依新資訊修正想法','我能在變動中找到可行做法','我願意學習不同方法','我能放下不適用的計畫','我能調整自己的期待','我能處理臨時變化','我能在新環境尋找支持'],['我會完成答應的事情','我會確認自己的責任','我能安排重要事項','我會核對完成的結果','我能承認自己的疏失','我會及時告知進度','我能遵守合理約定','我會處理未完成的工作','我能分辨自己與他人的責任','我會為承諾預留時間','我能在需要時重新協商'],['我有足夠的休息時間','我會留意自己的疲勞','我能安排自己的生活需要','我願意在過累時停下','我會保留放鬆時間','我能照顧基本飲食與睡眠','我會在需要時尋求協助','我能減少不必要的負擔','我會留意身體的訊號','我能接受自己需要休息','我會安排可持續的生活節奏'],['我能持續做重要的事情','我會把大目標拆成小步驟','我能在挫折後繼續努力','我能維持有益的習慣','我會定期檢查進度','我能耐心等待累積成果','我能完成枯燥但必要的事項','我會調整方法而不是立即放棄','我能維持合理的步調','我會記錄自己的進步','我能持續練習新技能'],['我願意改變不合適的習慣','我會檢查舊方法是否有效','我願意接受新的觀點','我能嘗試小幅調整','我會從經驗中學習','我願意修正自己的錯誤','我能放下已不適用的做法','我會觀察改變後的結果','我願意重新安排優先順序','我能接受成長需要時間','我會選擇更適合的做法']];
+const growth5=['容許不完美','照顧自己的需要','不只以成果衡量自己','接納當下的感受','從小行動開始','分清事實與擔心','專注完成一件事','聽取意見並接受協助','說出自己的需要'];
+let items5=[], result5=null, follow5=false;
+const context5=()=>[$('type3').value,$('carea').value,$('mode44').value].join('|');
+function renderQuestions5(){ $('checks').innerHTML=items5.map((q,i)=>`<div class="ck" style="display:block" data-row5="${i}"><span>${i+1}. ${escHtml(q.q)}</span><select data-i="${i}" aria-label="第${i+1}題">${[['','尚未回答'],['yes','符合'],['no','不符合'],['unsure','不確定'],['na','不適用']].map(([v,l])=>`<option value="${v}" ${q.a===v?'selected':''}>${l}</option>`).join('')}</select></div>`).join(''); updateCheckCount(); filter5(); }
+function filter5(){ $('checks').querySelectorAll('[data-row5]').forEach(e=>e.hidden=$('onlyCore').checked&&!!items5[+e.dataset.row5].a); }
+function reset5(){result5=null;follow5=false;items5=[];const n=+$('mode44').value;for(let i=0;i<n;i++){let d=i%12,j=Math.floor(i/12);items5.push({d,q:prompts5[d][j],a:''});} $('ctitle').textContent='了解自己的現況・全部64卦';$('cdesc').textContent='以最近兩週、目前主題的實際經驗回答。這是生活反思，不是人格診斷。';$('cresult').innerHTML='';$('cstale').style.display='none';SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';renderQuestions5(); }
+function score5(items){let sums=Array(12).fill(0),counts=Array(12).fill(0);for(const q of items)if(['yes','no'].includes(q.a)){counts[q.d]++;sums[q.d]+=q.a==='yes'?100:0;}let values=sums.map((v,i)=>counts[i]?v/counts[i]:null);let ranks=profiles5.map((p,i)=>({i,score:100-values.reduce((a,v,j)=>a+(v===null?0:Math.abs(v-p[j])),0)/Math.max(1,counts.filter(Boolean).length)})).sort((a,b)=>b.score-a.score||a.i-b.i);return {values,counts,ranks,n:counts.reduce((a,b)=>a+b,0)};}
+function assess5(){let r=score5(items5);let enough=r.counts.every(v=>v>=1)&&r.n>=Math.ceil(items5.filter(q=>q.d!==undefined).length*.5);let top=r.ranks[0],gap=top.score-r.ranks[1].score;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;let msg=!enough?'線索不足：每項至少一個有效回答，總有效回答至少一半。':gap<4?'多個卦象接近，暫不指定單一現況。':`較接近 ${N[top.i]} 卦`;let bar=(n,v)=>`<p>${escHtml(n)}：${v===null?'資料不足':Math.round(v)+'%'}</p>${v===null?'':`<progress max="100" value="${v}" style="width:100%"></progress>`}`;$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}/${items5.filter(q=>q.d!==undefined).length}。分數為人工規則相似度，非機率。</p><h3>12項生活指標</h3>${r.values.map((v,i)=>bar(axes5[i],v)).join('')}${enough?`<h3>前八卦</h3>${r.ranks.slice(0,8).map(x=>bar(N[x.i]+'・'+I[x.i][0],x.score)).join('')}<details><summary>查看全部64卦及分數</summary>${r.ranks.map(x=>`<p>${x.i+1}. ${N[x.i]} ${Math.round(x.score)}% — ${escHtml(I[x.i][0])}</p>`).join('')}</details>${!follow5&&+$('mode44').value<128?'<button id="follow5">智慧追問（12題）</button>':''}<p>個性反思：${growth5[+$('type3').value]}</p>`:''}<button class="copy-btn" data-copy="test">複製摘要</button></section>`;SUMMARIES.test=enough?[AREAS[+$('carea').value],msg,...r.ranks.slice(0,3).map(x=>N[x.i]+' '+Math.round(x.score)+'%'),...r.values.map((v,i)=>axes5[i]+' '+Math.round(v)+'%')].join('\n'):'';saved42.test=SUMMARIES.test;saved42.route='';$('days42').innerHTML='';$('cstale').style.display='none';render42();showRoute5();if($('follow5'))$('follow5').onclick=()=>{follow5=true;let top=r.ranks.slice(0,8);let order=axes5.map((_,d)=>({d,v:Math.max(...top.map(x=>profiles5[x.i][d]))-Math.min(...top.map(x=>profiles5[x.i][d]))})).sort((a,b)=>b.v-a.v);for(let i=0;i<12;i++){let d=order[i%6].d,j=items5.filter(x=>x.d===d).length;if(j<prompts5[d].length)items5.push({d,q:prompts5[d][j],a:''});}result5=null;saved42.test='';saved42.route='';$('cresult').innerHTML='';$('days42').innerHTML='';renderQuestions5();render42();showRoute5();};}
+const route5=document.createElement('section');$('route').before(route5);
+function showRoute5(){if(!result5||result5.key!==context5()){route5.innerHTML='<p>先完成生活評估，可取得依回答推薦的改善方向。下方為原有個性路線。</p>';return;}let low=result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2);let candidates=profiles5.map((p,i)=>({i,s:low.reduce((a,x)=>a+p[x.i],0)})).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,3);route5.innerHTML=`<h2>依生活評估推薦</h2><p>優先探索：${low.map(x=>axes5[x.i]).join('、')}。不代表能力不足。</p>${candidates.map(x=>`<p>${N[x.i]}卦：${escHtml(I[x.i][0])}</p>`).join('')}<p>個性練習：${growth5[+$('type3').value]}</p><p>改善卦象是規則推薦，不是動爻變卦。</p>`;SUMMARIES.route=route5.innerText;}
+const oldSyncArea5=syncArea,oldSyncType5=syncType;let last5=context5();function refresh5(){if(last5!==context5()){last5=context5();reset5();showRoute5();render42();}}syncArea=function(v){oldSyncArea5(v);refresh5();};syncType=function(v){oldSyncType5(v);refresh5();};
+// Existing handlers call checks(); replace its implementation for all subsequent changes.
+checks=function(){if(last5!==context5())reset5();}; $('mode44').onchange=()=>{last5=context5();reset5();showRoute5();render42();};$('onlyCore').onchange=filter5;
+$('checks').onchange=e=>{let q=items5[+e.target.dataset.i];if(!q)return;q.a=e.target.value;result5=null;SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';$('cstale').style.display='block';updateCheckCount();filter5();showRoute5();};$('clearC').onclick=()=>{reset5();showRoute5();render42();};$('judge').onclick=()=>{ensure42();assess5();};
+const period5=document.createElement('select');period5.innerHTML='<option>7</option><option>30</option><option>90</option>';$('days42').before(period5);$('days42').previousElementSibling.insertAdjacentHTML('beforebegin','<label>行動計畫天數</label>');const oldRender5=render42;render42=function(){oldRender5();if(!result5||result5.key!==context5())return;if($('days42').dataset.key===result5.key+'|'+period5.value&&$('days42').children.length===+period5.value)return;let low=result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v)[0].i;let tasks=[`記錄與${axes5[low]}相關的一件實際事情。`,`選擇一個小練習：${growth5[+$('type3').value]}。`,`安排十分鐘練習${axes5[low]}。`,'核對實際結果，必要時尋求協助。','調整練習難度，保留休息時間。','記錄有幫助與沒幫助的做法。','回顧本週並決定下一步。'];$('days42').innerHTML=Array.from({length:+period5.value},(_,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox"> 第${i+1}天：${escHtml(tasks[i%7])}</label>`).join('');$('days42').dataset.key=result5.key+'|'+period5.value;};period5.onchange=()=>{$('days42').innerHTML='';render42();};
+const hist5=document.createElement('section');hist5.innerHTML='<h3>個人成長紀錄（本機）</h3><button id="save5">儲存本次評估</button><button id="erase5">清除本機紀錄</button><div id="history5"></div>'; $('panel-plan').append(hist5);function read5(){try{return JSON.parse(localStorage.getItem('yi5history')||'[]')}catch{return []}}function history5(){let h=read5();$('history5').innerHTML=h.slice(-10).reverse().map((x,i)=>`<p>${escHtml(x.date)}｜${escHtml(x.topic)}｜${escHtml(x.top)}${i===0&&h.length>1?'（可與前次同主題紀錄比較）':''}</p>`).join('')||'<p>尚無紀錄</p>';} $('save5').onclick=()=>{if(!result5){alert('請先完成有效評估');return;}try{let h=read5();h.push({date:new Date().toLocaleString(),topic:AREAS[+$('carea').value],top:result5.ranks.slice(0,3).map(x=>N[x.i]+' '+Math.round(x.score)+'%').join('、'),values:result5.values});localStorage.setItem('yi5history',JSON.stringify(h.slice(-100)));history5();}catch{alert('本機儲存不可用');}};$('erase5').onclick=()=>{if(confirm('清除本機評估紀錄？')){localStorage.removeItem('yi5history');history5();}};history5();reset5();showRoute5();render42();
+
+const anchors51=[["主動提出新計畫", "帶頭解決問題", "設定有挑戰的目標", "承擔開創責任", "推動事情開始"], ["配合共同安排", "支持他人完成任務", "耐心累積資源", "接受合理分工", "維持穩定日常"], ["開始時遇到阻礙", "摸索尚未熟悉的流程", "缺少起步資源", "反覆調整第一步", "尋找起步協助"], ["向有經驗的人請教", "承認自己不懂", "練習基本技能", "核對學習成果", "修正錯誤理解"], ["等待必要條件成熟", "準備備用資源", "暫緩重要決定", "觀察時機變化", "等待期間維持日常"], ["與人爭論責任", "對不同說法提出異議", "尋求公正協調", "保留爭議證據", "因分歧暫停合作"], ["安排團隊分工", "遵守共同紀律", "協調集體行動", "確認指揮責任", "處理團隊秩序"], ["尋找可靠夥伴", "建立互助關係", "確認彼此承諾", "維持群體連結", "選擇值得信任的人"], ["累積少量成果", "受限時調整步伐", "保留小額資源", "等待突破條件", "逐步改善細節"], ["注意行為分寸", "遵守場合規範", "謹慎面對權威", "避免冒犯他人", "先確認行動界線"], ["促進雙向溝通", "享受順暢合作", "維持互惠關係", "把握穩定進展", "分享共同成果"], ["遇到溝通阻塞", "難以取得共識", "暫停無效協商", "感到資源不流通", "面對長期停滯"], ["尋找共同理念", "跨群體合作", "分享共同目標", "接納不同背景", "建立公開協作"], ["管理充足資源", "分享已有成果", "承擔資源分配責任", "避免浪費優勢", "善用現有機會"], ["承認他人貢獻", "不急於展示成果", "接受自己有限", "主動讓出功勞", "平等對待他人"], ["期待即將開始的活動", "鼓舞身邊的人", "為活動做好準備", "享受共同期待", "把熱情化為安排"], ["依新情況調整安排", "跟隨可靠建議", "接受合理變動", "配合共同節奏", "檢查跟隨的理由"], ["清理長期積累問題", "修補失效流程", "追查舊問題原因", "承擔修復責任", "避免重複舊錯"], ["主動關心他人近況", "親自了解現場", "提供適時支持", "承擔照顧責任", "及早處理需求"], ["先觀察再下結論", "回顧自己的行為", "了解不同立場", "暫緩評價", "從全局看問題"], ["明確處理違規", "排除具體障礙", "核對問題證據", "執行合理規則", "處理難以迴避的衝突"], ["整理外在表達", "改善呈現方式", "留意形式與內容差異", "用合宜方式表達", "重視環境美感"], ["面對資源逐漸減少", "保留必要基礎", "停止無效消耗", "接受部分失去", "重新安排有限資源"], ["恢復中斷的習慣", "回到原先目標", "從錯誤重新開始", "重新建立日常", "把握小幅回升"], ["依事實自然行動", "避免過度操控", "坦誠面對結果", "不強求額外回報", "接受意外變化"], ["累積專業能力", "延後立即滿足", "儲備長期資源", "控制衝動決定", "準備較大責任"], ["照顧飲食休息", "留意資訊攝取", "安排滋養身心活動", "辨認自己的需要", "提供適當照顧"], ["承擔超出負荷的責任", "感到結構難以支撐", "重新分配沉重工作", "尋找緊急支援", "減少過度承諾"], ["反覆面對風險", "準備應急方案", "在困難中保持警覺", "處理重複挫折", "尋找安全通道"], ["釐清混亂資訊", "尋找可靠依靠", "辨認事情重點", "維持清楚表達", "確認判斷依據"], ["感受到彼此吸引", "留意互相影響", "回應他人感受", "建立自然互動", "尊重彼此意願"], ["維持長期承諾", "保持固定練習", "在變動中守住目標", "建立可持續節奏", "定期檢查習慣"], ["退出不利情境", "保留自身力量", "減少無益爭執", "拉開必要距離", "選擇適時退讓"], ["運用充足力量", "果斷推進任務", "克制過度強勢", "確認行動正當性", "承擔行動後果"], ["獲得逐步肯定", "展示實際進展", "接受新的機會", "累積可見成果", "善用支持資源"], ["保護受挫的自己", "暫時降低曝光", "在不利環境保持原則", "尋找安全支持", "避免無謂對抗"], ["協調家庭責任", "建立家中規則", "關心家人需要", "維持日常分工", "處理家庭溝通"], ["接受彼此差異", "處理相反意見", "尋找有限共識", "尊重不同選擇", "避免強迫一致"], ["遇到難以跨越的阻礙", "改走替代路線", "尋求有經驗者協助", "暫緩艱難前進", "重新評估障礙"], ["解除累積壓力", "處理已可解決的問題", "放下過去衝突", "恢復正常安排", "確認危機已緩和"], ["減少不必要支出", "放下過多要求", "簡化日常安排", "重新分配時間", "接受合理取捨"], ["增加可用資源", "提供互惠幫助", "改善有效方法", "分享成長機會", "投入有益活動"], ["明確作出決定", "公開說明重要問題", "停止不合適做法", "處理拖延的衝突", "確認決定的界線"], ["遇到意外機會", "接觸陌生邀請", "評估突然出現的關係", "避免倉促承諾", "確認新接觸的風險"], ["集合分散資源", "召集共同參與者", "建立群體目標", "協調聚會安排", "維持群體凝聚"], ["逐步提升能力", "接受階段性責任", "尋找成長支持", "累積小幅進步", "按步驟向上發展"], ["感到可用資源不足", "努力卻難見成果", "承受持續限制", "尋找可以求助的人", "重新安排有限精力"], ["維護長期共享資源", "改善基本服務", "確保資源公平使用", "修復日常供應問題", "建立穩定支持"], ["改變失效制度", "停止不合適習慣", "說明改革理由", "安排轉換步驟", "確認改變的效果"], ["建立新的生活流程", "整合不同資源", "培養新角色能力", "維持新制度運作", "把改變化為日常"], ["面對突發事件", "處理驚訝後的反應", "確認緊急安全", "恢復基本秩序", "從意外中學習"], ["暫停不必要行動", "安排安靜時間", "控制立即反應", "確認停止的界線", "讓自己恢復平靜"], ["依階段慢慢前進", "尊重成長所需時間", "建立穩定基礎", "避免跳過必要步驟", "累積長期成果"], ["確認關係中的角色", "處理不對等期待", "協商承諾條件", "尊重關係界線", "辨認不合適安排"], ["處理同時出現的多項成果", "管理繁忙時期", "善用充足機會", "避免過度擴張", "準備高峰後的調整"], ["適應陌生環境", "遵守當地規則", "維持必要行李資源", "建立臨時支持", "謹慎處理陌生關係"], ["用柔和方式提出意見", "逐步影響共同安排", "反覆確認溝通效果", "耐心協商", "避免過度順從"], ["分享愉快經驗", "透過交談建立連結", "表達欣賞", "安排共同休閒", "留意言語的影響"], ["化解人際隔閡", "重新連結疏遠關係", "疏通受阻資訊", "放下群體成見", "建立新的共同理解"], ["設定時間與資源界線", "遵守合理限制", "調整過度消耗", "建立可行規則", "拒絕不合理要求"], ["坦誠說明真實意圖", "履行彼此承諾", "核對言行一致", "建立深層信任", "尊重真實感受"], ["留意容易忽略的細節", "採取小幅修正", "避免超出能力的行動", "確認小事的影響", "保持謹慎步調"], ["確認任務已完成", "維護既有成果", "檢查收尾細節", "預防成果退步", "安排後續維護"], ["處理尚未完成的事項", "確認最後障礙", "調整接近完成的計畫", "避免過早宣布成功", "準備下一個步驟"]];
+
+const bank51=anchors51.flatMap((a,h)=>a.flatMap((v,j)=>[
+`最近兩週，我曾${v}。`,`遇到目前主題的困難時，我會${v}。`,`與相關的人商量時，我有機會${v}。`,`回顧最近的安排，我很少${v}。`
+].map((q,k)=>({id:h*20+j*4+k,h,q,sign:k===3?-1:1}))));
+const baseScore51=score5;
+score5=function(items){const r=baseScore51(items.filter(q=>q.d!==undefined));const extra=items.filter(q=>q.h!==undefined&&['yes','no'].includes(q.a));for(const x of r.ranks){let sum=0;for(const q of extra){let dist=profiles5[x.i].reduce((a,v,d)=>a+Math.abs(v-profiles5[q.h][d]),0)/1200;let w=x.i===q.h?1:Math.max(-0.5,0.45-2*dist);sum+=w*q.sign*(q.a==='yes'?1:-1);}x.base=x.score;x.evidence=extra.length?sum/extra.length:0;x.score=Math.max(0,Math.min(100,x.score+20*x.evidence));}r.ranks.sort((a,b)=>b.score-a.score||a.i-b.i);r.extra=extra.length;return r;};
+const oldAssess51=assess5;
+assess5=function(){oldAssess51();const r=score5(items5);if(!result5)return;const sec=$('cresult').querySelector('section');sec.insertAdjacentHTML('beforeend',`<h3>卦象專屬線索</h3><p>有效專屬回答 ${r.extra} 題。基礎相似度加上最多正負20分的規則調整；未回答不計入。</p><details><summary>查看前八卦的基礎分與線索調整</summary>${r.ranks.slice(0,8).map(x=>`<p>${N[x.i]}：基礎 ${x.base.toFixed(1)}，調整 ${(20*x.evidence).toFixed(1)}</p>`).join('')}</details><button id="deep51">${r.extra?'再追問':'卦象專屬智慧追問'}（16題）</button>`);$('deep51').onclick=()=>{const used=new Set(items5.map(q=>q.id));const top=r.ranks.slice(0,8);let picks=[];for(let j=0;j<20&&picks.length<16;j++){for(const x of top){const q=bank51[x.i*20+j];if(!used.has(q.id)&&picks.length<16)picks.push({...q,a:''});}}if(!picks.length){alert('目前候選卦的題目已全部詢問');return;}items5.push(...picks);result5=null;SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';$('cresult').innerHTML='';renderQuestions5();showRoute5();render42();};};
+const library51=document.createElement('section');library51.innerHTML='<details><summary>六十四卦專屬問題知識庫（1,280題）</summary><p>每卦五個生活行為線索，各四種問法，包含反向題。此為未經心理測量驗證的規則題庫。</p><select id="hex51"></select><div id="bank51"></div></details>';$('panel-test').append(library51);
+$('hex51').innerHTML=N.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');function view51(){$('bank51').innerHTML=bank51.filter(q=>q.h===+$('hex51').value).map(q=>`<p>${q.id%20+1}. ${escHtml(q.q)} ${q.sign<0?'（反向）':''}</p>`).join('');}$('hex51').onchange=view51;view51();
+
+// v5.2: compositional knowledge base; personality does not affect scores or random draws.
+const personality52=[
+['把事情做好、符合原則','犯錯或不夠好','把標準變成對自己或他人的苛責','反覆檢查、難以放手','先詢問對方需要，再提出建議','訂出足夠好的標準，完成後停止檢查'],
+['被需要、建立關係','不被重視或拒絕','忽略自己的需要','過度答應請求','先確認彼此意願，不以付出換取回報','說出一項自己的需要，練習拒絕一件額外請求'],
+['取得成果、獲得肯定','失敗或失去價值','把自我價值等同成果','加快工作、忽略感受','分享真實感受而不只報告成果','安排一段不追求績效的休息時間'],
+['真實表達、找到個人意義','失去自我特色或不被理解','只注意缺少的部分','反覆比較或沉浸情緒','說出具體需要，不猜測對方心意','記錄一件已經擁有的事及一個可行步驟'],
+['理解事情、保有自主空間','資源不足或無法應付','準備過久而延遲參與','退回獨處、持續蒐集資料','說明需要的空間與可聯絡時間','設定十分鐘準備上限，完成一個小步驟'],
+['建立安全與可靠支持','不確定或缺少支持','把可能風險當成已發生的事','反覆求證或猶豫','清楚詢問承諾與事實','列出事實、猜測及一個可逆的行動'],
+['保持自由、探索可能性','受限制或面對痛苦','用新計畫避開眼前困難','頻繁切換目標','先聽完對方的困難再提出新點子','選一件未完成的小事，專注十五分鐘'],
+['自主決定、保護重要的人','被控制或受傷害','把不同意見當成挑戰','加強控制或直接對抗','先請對方說明觀點，再協商分工','交出一項可委託的任務並接受回饋'],
+['維持和諧與安穩','衝突或關係破裂','為避免衝突而忽略自身意願','拖延決定或沉默','溫和說出不同意見與界線','寫下自己的首選並向相關的人表達']];
+const knowledge52=anchors51.flatMap((a,h)=>personality52.map((p,t)=>({id:`H${String(h+1).padStart(2,'0')}-T${t+1}`,h,t,theme:I[h][0],motivation:`在「${a[0]}」的情境中，可探索是否特別在意${p[0]}。`,fear:`當需要${a[1]}時，是否擔心${p[1]}？`,blind:`面對${a[2]}，留意是否出現「${p[2]}」的傾向。`,stress:`若${a[3]}不順利，觀察自己是否會${p[3]}。`,relationship:`與相關的人討論如何${a[4]}時，${p[4]}。`,action:`先確認「${a[0]}」是否符合實際情況，再嘗試：${p[5]}。`,reflection:`最近一次${a[2]}時，我真正想保護的是什麼？有何事實支持我的理解？`})));
+const fields52=[['motivation','內在動機'],['fear','核心恐懼探索'],['blind','行為盲點'],['stress','壓力反應'],['relationship','人際關係'],['action','成長練習'],['reflection','自我反思']];
+function detail52(h,t){const x=knowledge52[h*9+t];return `<h3>${N[h]}卦 × ${t+1}型・${TYPES[t]}</h3><p>${escHtml(x.theme)}｜${x.id}</p>${fields52.map(([k,l])=>`<p><strong>${l}：</strong>${escHtml(x[k])}</p>`).join('')}<p>以上是探索假設，不是對人格或未來的判定。</p>`;}
+const lib52=document.createElement('section');lib52.innerHTML=`<h2>九型人格 × 六十四卦成長知識庫（576組）</h2><p>由64卦專屬行為線索與9種個性成長資料交叉組合；不影響起卦或評分。</p><label for="h52">選擇卦象</label><select id="h52">${N.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('')}</select><label for="t52">選擇想探索的個性</label><select id="t52">${TYPES.map((n,i)=>`<option value="${i}">${i+1}型・${n}</option>`).join('')}</select><button id="use52">帶入目前評估與個性</button><div id="detail52"></div><button id="export52">匯出576組知識庫 JSON</button>`;$('panel-route').append(lib52);
+function view52(){$('detail52').innerHTML=detail52(+$('h52').value,+$('t52').value);}$('h52').onchange=view52;$('t52').onchange=view52;$('use52').onclick=()=>{if(!result5||result5.key!==context5()){alert('請先完成有效生活評估');return;}$('h52').value=result5.ranks[0].i;$('t52').value=$('type3').value;view52();};$('export52').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:'5.2',method:'規則組合，未經心理測量驗證',records:knowledge52},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='yi576_v52.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};view52();
+const prevRoute52=showRoute5;showRoute5=function(){prevRoute52();if(!result5||result5.key!==context5())return;const h=result5.ranks[0].i,t=+$('type3').value;route5.insertAdjacentHTML('beforeend',`<details open><summary>依目前評估與個性探索（${result5.ambiguous?'候選卦接近，僅供比較':'最高相似卦'}）</summary>${detail52(h,t)}</details>`);SUMMARIES.route=route5.innerText;};
+const prevAssess52=assess5;assess5=function(){prevAssess52();if(!result5)return;const t=+$('type3').value;const h=result5.ranks[0].i;const x=knowledge52[h*9+t];$('cresult').querySelector('section').insertAdjacentHTML('beforeend',`<details><summary>個性與前三候選卦的差異化探索</summary>${result5.ranks.slice(0,3).map(r=>detail52(r.i,t)).join('')}</details>`);SUMMARIES.test+='\n個性成長探索（最高相似候選）：'+x.motivation+'\n'+x.action;saved42.test=SUMMARIES.test;render42();};
+const prevRender52=render42;render42=function(){prevRender52();if(!result5||result5.key!==context5())return;const x=knowledge52[result5.ranks[0].i*9+(+$('type3').value)];const rows=$('days42').querySelectorAll('label');for(let i=1;i<rows.length;i+=7){const input=rows[i].querySelector('input');if(input){while(input.nextSibling)input.nextSibling.remove();rows[i].append(document.createTextNode(` 第${i+1}天：${x.action}`));}}};
+showRoute5();render42();
 </script>
 </html>
