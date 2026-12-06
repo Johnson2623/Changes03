@@ -931,7 +931,7 @@ const val54={yes:100,mostly:75,half:50,little:25,no:0};
 let cursor54=0, single54=true, selected54=null, plans54={}, restoring54=false;
 const storage54='yi54-session';
 const tools54=document.createElement('div');tools54.innerHTML='<button id="toggle54" type="button">切換全部題目</button> <button id="prev54" type="button">上一題</button> <button id="next54" type="button">下一題</button><p id="status54" aria-live="polite"></p>';$('checks').before(tools54);
-const home54=document.createElement('section');home54.innerHTML='<h2>今天想了解什麼？</h2><button data-next42="cast">我有一件事情想問</button> <button data-next42="test">我想了解自己目前的狀況</button> <button data-next42="route">我想改善目前的生活</button>';$('progress42').after(home54);
+
 function persist54(){if(restoring54)return;try{localStorage.setItem(storage54,JSON.stringify(snapshot54()));}catch(e){$('status54').textContent='本機儲存不可用，請使用備份。';}}
 function snapshot54(){return {version:54,type:$('type').value,area:$('area').value,mode:$('mode44').value,items:items5.map(q=>({d:q.d,id:q.id,q:q.q,a:q.a})),plans:plans54,note:$('note42').value,period:period5.value};}
 function invalidate54(){result5=null;selected54=null;SUMMARIES.test=SUMMARIES.route=saved42.test=saved42.route='';$('cresult').innerHTML='';$('cstale').style.display='block';showRoute5();render42();}
